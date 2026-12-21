@@ -1,0 +1,23 @@
+FICTIONAL TEST FIXTURE. Brightwater Foods Corporation is an invented company. This is not a real SEC filing.
+
+Brightwater Foods Corporation Annual Report on Form 10-K for the fiscal year ended September 30, 2025.
+
+Item 1. Business
+
+Brightwater Foods makes frozen meals and plant-based snacks sold through grocery chains in the United States and Canada. The company is headquartered in Sacramento, California. Brightwater operates nine manufacturing facilities and employed approximately 11,300 people at fiscal year end.
+
+Our brands include Brightwater Kitchen, Green Harvest and Little Oak. Green Harvest, our plant-based line, represented 22% of net sales in fiscal 2025.
+
+Item 1A. Risk Factors
+
+Prices of wheat, vegetable oils and packaging materials are volatile. We hedge part of our commodity exposure, but higher input costs may reduce our margins. A product recall could harm our reputation and results.
+
+Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations
+
+Net sales were $3,912.0 million in fiscal 2025, compared with $3,745.5 million in fiscal 2024. Volume grew 1.8% and price and mix added 2.6%.
+
+Gross margin improved to 29.4% in fiscal 2025 from 27.9% in fiscal 2024, helped by lower freight costs and productivity savings. Selling, general and administrative expenses were $702.3 million in fiscal 2025.
+
+Operating income was $447.9 million in fiscal 2025 compared with $391.2 million in fiscal 2024. Net income was $301.6 million, or $3.48 per diluted share, in fiscal 2025.
+
+The company paid dividends of $1.20 per share in fiscal 2025 and repurchased $150.0 million of common stock. Total debt was $1,480.0 million at September 30, 2025.

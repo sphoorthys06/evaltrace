@@ -1,0 +1,16 @@
+{"id": "fq-001", "inputs": {"question": "Revenue grew from 5735 to 5829. What is the growth rate?", "facts": {"a": 5735, "b": 5829, "op": "growth"}}, "expected": "1.64%", "tags": ["percent"]}
+{"id": "fq-002", "inputs": {"question": "Net income was 1200 on revenue of 8000. What is the net margin?", "facts": {"a": 1200, "b": 8000, "op": "ratio"}}, "expected": "15%", "tags": ["percent", "margin"]}
+{"id": "fq-003", "inputs": {"question": "Operating expenses were 340 and 410 in two years. What is the change?", "facts": {"a": 340, "b": 410, "op": "diff"}}, "expected": "70", "tags": ["difference"]}
+{"id": "fq-004", "inputs": {"question": "Total debt is 2500 and equity 5000. What is debt-to-equity?", "facts": {"a": 2500, "b": 5000, "op": "ratio_raw"}}, "expected": "0.5", "tags": ["ratio"]}
+{"id": "fq-005", "inputs": {"question": "Shares outstanding fell from 1000 to 950. Percent change?", "facts": {"a": 1000, "b": 950, "op": "growth"}}, "expected": "-5%", "tags": ["percent", "negative"]}
+{"id": "fq-006", "inputs": {"question": "Cash was 120 and 95. What is the decrease?", "facts": {"a": 120, "b": 95, "op": "diff"}}, "expected": "-25", "tags": ["difference", "negative"]}
+{"id": "fq-007", "inputs": {"question": "Gross profit 450 on sales 1500. Gross margin?", "facts": {"a": 450, "b": 1500, "op": "ratio"}}, "expected": "30%", "tags": ["percent", "margin"]}
+{"id": "fq-008", "inputs": {"question": "EPS went from 2.10 to 2.52. Growth?", "facts": {"a": 2.1, "b": 2.52, "op": "growth"}}, "expected": "20%", "tags": ["percent"]}
+{"id": "fq-009", "inputs": {"question": "Capex 300, depreciation 200. Capex to depreciation ratio?", "facts": {"a": 300, "b": 200, "op": "ratio_raw"}}, "expected": "1.5", "tags": ["ratio"]}
+{"id": "fq-010", "inputs": {"question": "Dividends 1.20 per share, EPS 4.00. Payout ratio?", "facts": {"a": 1.2, "b": 4.0, "op": "ratio"}}, "expected": "30%", "tags": ["percent"]}
+{"id": "fq-011", "inputs": {"question": "Interest expense 50, EBIT 400. Interest coverage?", "facts": {"a": 400, "b": 50, "op": "ratio_raw"}}, "expected": "8", "tags": ["ratio"]}
+{"id": "fq-012", "inputs": {"question": "Inventory rose from 800 to 1000. Growth?", "facts": {"a": 800, "b": 1000, "op": "growth"}}, "expected": "25%", "tags": ["percent"]}
+{"id": "fq-013", "inputs": {"question": "Revenue 12,500 and 11,000. Change in revenue?", "facts": {"a": 12500, "b": 11000, "op": "diff"}}, "expected": "-1500", "tags": ["difference", "negative", "large"]}
+{"id": "fq-014", "inputs": {"question": "Free cash flow 900 on revenue 6000. FCF margin?", "facts": {"a": 900, "b": 6000, "op": "ratio"}}, "expected": "15%", "tags": ["percent", "margin"]}
+{"id": "fq-015", "inputs": {"question": "Assets 20,000, liabilities 14,000. Liabilities to assets?", "facts": {"a": 14000, "b": 20000, "op": "ratio_raw"}}, "expected": "0.7", "tags": ["ratio", "large"]}
+{"id": "fq-016", "inputs": {"question": "Headcount went from 250 to 300. Growth?", "facts": {"a": 250, "b": 300, "op": "growth"}}, "expected": "20%", "tags": ["percent"]}

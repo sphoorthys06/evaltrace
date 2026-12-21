@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+eval_results/
+wandb/
+.pytest_cache/
+data/edgar/raw/
+data/edgar/index/
+data/fixture/index/
+labels.csv

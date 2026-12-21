@@ -1,0 +1,20 @@
+# evalkit suite for the offline fixture. Uses a word-overlap fake judge, so it runs anywhere.
+name: evaltrace-fixture
+dataset: ../data/fixture/cases.jsonl
+target: evaltrace.system:predict
+target_kwargs: {config: configs/fixture.yaml}
+plugins: [evalkit.packs.rag_agent, evaltrace.fake_judge]
+scorers:
+  - type: rag_retrieval
+    k: 10
+  - agent_trajectory
+  - rag_answer
+  - rag_citations
+  - fake_faithfulness          # the real suite uses rag_faithfulness with a local judge
+  - rag_injection
+run: {concurrency: 4, timeout_s: 60, retries: 0}
+trackers: [local]
+output_dir: ../eval_results
+gate:
+  baseline: ../baselines/fixture.json
+  max_drop: 0.05

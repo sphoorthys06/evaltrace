@@ -1,0 +1,15 @@
+name: ticket-classifier
+dataset: tickets.jsonl
+target: model:predict
+scorers:
+  - classification          # accuracy per ticket + macro/weighted F1 + confusion matrix
+run:
+  concurrency: 16
+trackers: [local]           # add weave and/or wandb: --tracker local,weave,wandb
+wandb:
+  project: evals-ticket-classifier
+gate:
+  baseline: baselines/ticket-classifier.json
+  thresholds:
+    classification/correct: 0.85    # the project's ">85% on test" target
+    classification/macro_f1: 0.85

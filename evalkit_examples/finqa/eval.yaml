@@ -1,0 +1,21 @@
+name: finqa-numeric
+dataset: finqa.jsonl
+target: model:predict
+target_kwargs: {version: v1}
+scorers:
+  - type: numeric_match
+    rel_tol: 0.01           # within 1% of the gold number counts as correct
+  # Uncomment for a rubric grade of the reasoning (needs ANTHROPIC_API_KEY):
+  # - type: llm_judge
+  #   criteria: "Are the reasoning steps correct and is the final number right?"
+run:
+  concurrency: 8
+  trials: 1                 # >1 measures consistency (pass@k, pass^k) for sampled LLMs
+trackers: [local]
+wandb:
+  project: evals-finqa
+gate:
+  baseline: baselines/finqa.json
+  thresholds:
+    numeric_match/correct: 0.80
+  max_drop: 0.02

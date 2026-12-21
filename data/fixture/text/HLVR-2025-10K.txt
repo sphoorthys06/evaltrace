@@ -1,0 +1,29 @@
+FICTIONAL TEST FIXTURE. Halvorsen Robotics, Inc. is an invented company. This is not a real SEC filing.
+
+Halvorsen Robotics, Inc. Annual Report on Form 10-K for the fiscal year ended December 31, 2025.
+
+Item 1. Business
+
+Halvorsen Robotics designs and sells autonomous mobile robots for warehouses and hospitals. The company is headquartered in Duluth, Minnesota and operates two segments: Logistics Robots and Healthcare Robots. As of December 31, 2025 the company had 4,820 full-time employees, compared with 4,105 at the end of 2024.
+
+Our largest customer, a national grocery distributor, accounted for 14% of net revenue in 2025. We manufacture robots at our plant in Duluth and at a contract manufacturer in Monterrey, Mexico. We hold 312 issued patents worldwide.
+
+Item 1A. Risk Factors
+
+We depend on a small number of suppliers for lidar sensors. A disruption at our primary lidar supplier could delay shipments for up to two quarters. Tariffs on components imported from Asia increased our cost of revenue in 2025 and may increase it further.
+
+Our Healthcare Robots segment is subject to hospital purchasing cycles, which lengthened in 2025. If hospitals delay capital spending, segment revenue could decline.
+
+Item 7. Management's Discussion and Analysis of Financial Condition and Results of Operations
+
+Net revenue was $1,284.6 million in 2025, compared with $1,052.3 million in 2024. Logistics Robots revenue was $968.2 million in 2025 and $781.0 million in 2024. Healthcare Robots revenue was $316.4 million in 2025 and $271.3 million in 2024.
+
+Gross margin was 41.2% in 2025, down from 43.5% in 2024, mainly because of component tariffs and higher freight costs. Research and development expense was $187.9 million in 2025 and $160.4 million in 2024.
+
+Operating income was $96.3 million in 2025 compared with $88.7 million in 2024. Net income was $71.5 million in 2025, or $2.14 per diluted share, compared with $64.0 million, or $1.93 per diluted share, in 2024.
+
+Cash and cash equivalents were $412.7 million at December 31, 2025. Total debt was $350.0 million, consisting of senior notes due 2030. Capital expenditures were $58.4 million in 2025, mainly for expanding the Duluth plant.
+
+Item 8. Financial Statements and Supplementary Data
+
+Total assets were $2,140.5 million and total stockholders' equity was $1,226.8 million at December 31, 2025. Inventory was $233.1 million at year end 2025, compared with $198.6 million a year earlier.

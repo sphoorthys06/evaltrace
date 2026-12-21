@@ -1,0 +1,30 @@
+{"id": "tkt-001", "inputs": {"text": "Can't log in to VPN after password reset"}, "expected": "access", "tags": ["access"]}
+{"id": "tkt-002", "inputs": {"text": "Locked out of my account"}, "expected": "access", "tags": ["access", "short"]}
+{"id": "tkt-003", "inputs": {"text": "Need access to the finance shared drive"}, "expected": "access", "tags": ["access"]}
+{"id": "tkt-004", "inputs": {"text": "MFA code not arriving on my phone"}, "expected": "access", "tags": ["access"]}
+{"id": "tkt-005", "inputs": {"text": "Password expired and portal won't let me change it"}, "expected": "access", "tags": ["access"]}
+{"id": "tkt-006", "inputs": {"text": "Request admin rights for Jira project"}, "expected": "access", "tags": ["access"]}
+{"id": "tkt-007", "inputs": {"text": "Laptop screen flickering"}, "expected": "hardware", "tags": ["hardware", "short"]}
+{"id": "tkt-008", "inputs": {"text": "Keyboard keys stuck"}, "expected": "hardware", "tags": ["hardware", "short"]}
+{"id": "tkt-009", "inputs": {"text": "Docking station not detecting monitor"}, "expected": "hardware", "tags": ["hardware", "short"]}
+{"id": "tkt-010", "inputs": {"text": "Printer on floor 3 jammed again"}, "expected": "hardware", "tags": ["hardware"]}
+{"id": "tkt-011", "inputs": {"text": "Battery drains in an hour"}, "expected": "hardware", "tags": ["hardware", "short"]}
+{"id": "tkt-012", "inputs": {"text": "Mouse not working after update"}, "expected": "hardware", "tags": ["hardware", "short"]}
+{"id": "tkt-013", "inputs": {"text": "Excel crashes when opening large files"}, "expected": "software", "tags": ["software"]}
+{"id": "tkt-014", "inputs": {"text": "Outlook keeps asking for password"}, "expected": "software", "tags": ["software", "short"]}
+{"id": "tkt-015", "inputs": {"text": "Need Adobe Acrobat installed"}, "expected": "software", "tags": ["software", "short"]}
+{"id": "tkt-016", "inputs": {"text": "Teams app won't start"}, "expected": "software", "tags": ["software", "short"]}
+{"id": "tkt-017", "inputs": {"text": "Python install failing with permission error"}, "expected": "software", "tags": ["software"]}
+{"id": "tkt-018", "inputs": {"text": "Zoom audio not working"}, "expected": "software", "tags": ["software", "short"]}
+{"id": "tkt-019", "inputs": {"text": "Wifi drops every few minutes in conference room"}, "expected": "network", "tags": ["network"]}
+{"id": "tkt-020", "inputs": {"text": "Internet very slow at branch office"}, "expected": "network", "tags": ["network"]}
+{"id": "tkt-021", "inputs": {"text": "Cannot reach internal site intranet.corp"}, "expected": "network", "tags": ["network", "short"]}
+{"id": "tkt-022", "inputs": {"text": "DNS errors on build server"}, "expected": "network", "tags": ["network", "short"]}
+{"id": "tkt-023", "inputs": {"text": "Ethernet port dead at desk 42"}, "expected": "network", "tags": ["network"]}
+{"id": "tkt-024", "inputs": {"text": "Latency to the VPN gateway is high"}, "expected": "network", "tags": ["network"]}
+{"id": "tkt-025", "inputs": {"text": "Charged twice for software license"}, "expected": "billing", "tags": ["billing", "short"]}
+{"id": "tkt-026", "inputs": {"text": "Need invoice for last month's cloud usage"}, "expected": "billing", "tags": ["billing"]}
+{"id": "tkt-027", "inputs": {"text": "Refund for cancelled subscription"}, "expected": "billing", "tags": ["billing", "short"]}
+{"id": "tkt-028", "inputs": {"text": "Update credit card on vendor account"}, "expected": "billing", "tags": ["billing"]}
+{"id": "tkt-029", "inputs": {"text": "Purchase order not matched to invoice"}, "expected": "billing", "tags": ["billing"]}
+{"id": "tkt-030", "inputs": {"text": "Wrong cost center on my expense"}, "expected": "billing", "tags": ["billing"]}

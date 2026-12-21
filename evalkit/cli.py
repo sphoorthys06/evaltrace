@@ -1,0 +1,138 @@
+"""evalkit command line.
+
+  evalkit run CONFIG [--set run.limit=20] [--tracker local --tracker wandb] [--baseline PATH] [--save-baseline]
+  evalkit compare BASELINE.json CANDIDATE.json [--max-drop 0.02]
+  evalkit report RESULT.json
+  evalkit kappa LABELS.csv
+  evalkit scorers
+
+`run` exits with code 1 when the gate fails, so it can block a merge in CI.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import sys
+from pathlib import Path
+
+from .compare import gate
+from .config import build_evaluator, load_config, resolve
+from .report import markdown_report
+from .results import EvalResult
+from .scorers import SCORERS
+
+
+def _summary_out(text: str) -> None:
+    """Append to the GitHub Actions job summary when running in CI."""
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a") as f:
+            f.write(text + "\n")
+
+
+def cmd_run(a: argparse.Namespace) -> int:
+    overrides = list(a.set or [])
+    if a.tracker:
+        overrides.append(f"trackers={a.tracker}")
+    cfg = load_config(a.config, overrides)
+    ev = build_evaluator(cfg)
+    print(f"Running '{cfg['name']}' on {len(ev.dataset)} examples x {ev.trials} trial(s) "
+          f"-> trackers: {', '.join(cfg['trackers'])}")
+    result = ev.run()
+
+    m = result.metrics
+    print(f"\npass rate {m['pass_rate']:.1%}  (95% CI {m['pass_rate_ci'][0]:.1%}–{m['pass_rate_ci'][1]:.1%})"
+          f"  errors {m['error_rate']:.1%}  p50 {m['latency_p50_s']:.3f}s  cost ${m['cost_total_usd']:.4f}")
+    for key in result.primaries:
+        print(f"  {key}: {m.get(key, float('nan')):.1%}")
+    for k, v in m.items():
+        if "f1" in k and "/" in k and k.count("/") == 1:
+            print(f"  {k}: {v:.3f}")
+    for t in ev.trackers:
+        for kind, p in getattr(t, "paths", {}).items():
+            print(f"  {kind}: {p}")
+        if getattr(t, "url", None):
+            print(f"  wandb: {t.url}")
+
+    g = cfg["gate"]
+    baseline_path = a.baseline or g.get("baseline")
+    baseline = None
+    if baseline_path:
+        bp = Path(baseline_path)
+        if not bp.is_absolute():
+            bp = Path(cfg["_base_dir"]) / bp
+        if bp.exists():
+            baseline = EvalResult.load(bp)
+        else:
+            print(f"(no baseline at {bp} yet; run with --save-baseline to create one)")
+    report = gate(result, baseline, thresholds=g.get("thresholds"), max_drop=g.get("max_drop", 0.02),
+                  alpha=g.get("alpha", 0.05))
+    md = report.markdown()
+    print("\n" + md)
+    _summary_out(markdown_report(result, max_failures=5) + "\n" + md)
+
+    if a.save_baseline:
+        target = Path(baseline_path or "baseline.json")
+        if not target.is_absolute():
+            target = Path(cfg["_base_dir"]) / target
+        target.parent.mkdir(parents=True, exist_ok=True)
+        result.save(target)
+        print(f"Saved baseline -> {target}")
+    return 0 if report.ok or a.no_gate else 1
+
+
+def cmd_compare(a: argparse.Namespace) -> int:
+    base, cand = EvalResult.load(a.baseline), EvalResult.load(a.candidate)
+    report = gate(cand, base, max_drop=a.max_drop)
+    print(report.markdown())
+    return 0 if report.ok else 1
+
+
+def cmd_report(a: argparse.Namespace) -> int:
+    print(markdown_report(EvalResult.load(a.result)))
+    return 0
+
+
+def cmd_kappa(a: argparse.Namespace) -> int:
+    from .agreement import agreement_report
+    r = agreement_report(a.labels_csv, a.human, a.judge)
+    print(f"n={r['n']}  Cohen's kappa={r['kappa']:.3f} (95% CI {r['kappa_ci'][0]:.3f}–{r['kappa_ci'][1]:.3f}, "
+          f"{r['strength']})  raw agreement={r['accuracy']:.1%}")
+    print(f"judge too lenient (said supported, you said no): {r['judge_too_lenient']}")
+    print(f"judge too strict  (said unsupported, you said yes): {r['judge_too_strict']}")
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="evalkit")
+    sub = p.add_subparsers(dest="cmd", required=True)
+    r = sub.add_parser("run")
+    r.add_argument("config")
+    r.add_argument("--set", action="append", help="override config, e.g. run.limit=20")
+    r.add_argument("--tracker", type=lambda s: "[" + s + "]", help="comma list: local,weave,wandb")
+    r.add_argument("--baseline")
+    r.add_argument("--save-baseline", action="store_true")
+    r.add_argument("--no-gate", action="store_true", help="always exit 0")
+    r.set_defaults(fn=cmd_run)
+    c = sub.add_parser("compare")
+    c.add_argument("baseline")
+    c.add_argument("candidate")
+    c.add_argument("--max-drop", type=float, default=0.02)
+    c.set_defaults(fn=cmd_compare)
+    rp = sub.add_parser("report")
+    rp.add_argument("result")
+    rp.set_defaults(fn=cmd_report)
+    k = sub.add_parser("kappa", help="agreement between human labels and the LLM judge")
+    k.add_argument("labels_csv")
+    k.add_argument("--human", default="human")
+    k.add_argument("--judge", default="judge")
+    k.set_defaults(fn=cmd_kappa)
+    s = sub.add_parser("scorers")
+    s.set_defaults(fn=lambda a: print("\n".join(sorted(SCORERS))) or 0)
+    a = p.parse_args(argv)
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

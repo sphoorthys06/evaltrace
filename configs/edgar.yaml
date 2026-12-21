@@ -1,0 +1,25 @@
+# Real config: SEC 10-K filings + local models. Run on your machine (Ollama running).
+#   ollama pull qwen2.5:7b-instruct       # any tool-calling model works; see README
+text_dir: ../data/edgar/text
+index_dir: ../data/edgar/index
+chunking: {words: 220, overlap: 40}
+embedder:
+  type: sentence-transformers
+  model: BAAI/bge-small-en-v1.5          # small, CPU-friendly; try bge-base for the ablation
+  query_prefix: "Represent this sentence for searching relevant passages: "
+retrieval:
+  mode: hybrid                           # bm25 | dense | hybrid
+  k: 5
+  candidates: 30
+  rerank: null                           # set to rerank_model, or pass rerank=true in evals
+  rerank_model: cross-encoder/ms-marco-MiniLM-L-6-v2
+llm:
+  model: qwen2.5:7b-instruct             # swap per experiment (also the quantization tag)
+  host: http://localhost:11434
+  temperature: 0
+  num_ctx: 8192
+agent:
+  type: plain              # plain | langgraph (graph with a self-check loop)
+  max_steps: 6
+  max_revisions: 1         # langgraph: extra attempts after a failed self-check
+  check_claims: true       # langgraph: judge each claim against cited passages before answering

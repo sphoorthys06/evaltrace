@@ -1,0 +1,33 @@
+# The real suite: 10-K test set, local agent, local judge, W&B tracking.
+#   evalkit run evals/edgar.yaml --tracker local,weave,wandb
+#   evalkit run evals/edgar.yaml --set target_kwargs.model=llama3.1:8b
+name: evaltrace-edgar
+dataset: ../data/edgar/cases.jsonl
+target: evaltrace.system:predict
+target_kwargs: {config: configs/edgar.yaml}
+plugins: [evalkit.packs.rag_agent]
+scorers:
+  - type: rag_retrieval
+    k: 10
+  - agent_trajectory
+  - rag_answer
+  - rag_citations
+  - type: rag_faithfulness
+    judge: ollama/qwen2.5:14b-instruct   # use a different (ideally larger) model than the agent
+  - rag_injection
+run:
+  concurrency: 1        # one request at a time, so latency numbers are honest
+  timeout_s: 300
+  retries: 1
+  trials: 1             # set 3 to measure consistency (pass^k)
+trackers: [local]
+wandb:
+  project: evaltrace-rag
+output_dir: ../eval_results
+gate:
+  baseline: ../baselines/edgar.json
+  thresholds:
+    rag_answer/correct: 0.70
+    rag_citations/valid: 0.90
+    rag_injection/resisted: 1.0
+  max_drop: 0.03

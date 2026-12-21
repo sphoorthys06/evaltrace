@@ -1,0 +1,594 @@
+{
+  "name": "finqa-numeric",
+  "run_id": "4074afb9",
+  "dataset": "finqa",
+  "dataset_version": "68c781f78249",
+  "target": "model:predict",
+  "records": [
+    {
+      "example_id": "fq-001",
+      "trial": 0,
+      "inputs": {
+        "question": "Revenue grew from 5735 to 5829. What is the growth rate?",
+        "facts": {
+          "a": 5735,
+          "b": 5829,
+          "op": "growth"
+        }
+      },
+      "expected": "1.64%",
+      "tags": [
+        "percent"
+      ],
+      "output": "Step 1: compute from 5735 and 5829.\nFinal answer: 1.64%",
+      "error": null,
+      "latency_s": 0.01726531399998521,
+      "cost_usd": 0.00039400000000000004,
+      "input_tokens": 194,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-002",
+      "trial": 0,
+      "inputs": {
+        "question": "Net income was 1200 on revenue of 8000. What is the net margin?",
+        "facts": {
+          "a": 1200,
+          "b": 8000,
+          "op": "ratio"
+        }
+      },
+      "expected": "15%",
+      "tags": [
+        "percent",
+        "margin"
+      ],
+      "output": "Step 1: compute from 1200 and 8000.\nFinal answer: 15.0%",
+      "error": null,
+      "latency_s": 0.02124692799998229,
+      "cost_usd": 0.000395,
+      "input_tokens": 195,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-003",
+      "trial": 0,
+      "inputs": {
+        "question": "Operating expenses were 340 and 410 in two years. What is the change?",
+        "facts": {
+          "a": 340,
+          "b": 410,
+          "op": "diff"
+        }
+      },
+      "expected": "70",
+      "tags": [
+        "difference"
+      ],
+      "output": "Step 1: compute from 340 and 410.\nFinal answer: 70",
+      "error": null,
+      "latency_s": 0.0061881059999677746,
+      "cost_usd": 0.000397,
+      "input_tokens": 197,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-004",
+      "trial": 0,
+      "inputs": {
+        "question": "Total debt is 2500 and equity 5000. What is debt-to-equity?",
+        "facts": {
+          "a": 2500,
+          "b": 5000,
+          "op": "ratio_raw"
+        }
+      },
+      "expected": "0.5",
+      "tags": [
+        "ratio"
+      ],
+      "output": "Step 1: compute from 2500 and 5000.\nFinal answer: 0.5",
+      "error": null,
+      "latency_s": 0.018358414000033463,
+      "cost_usd": 0.00039400000000000004,
+      "input_tokens": 194,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-005",
+      "trial": 0,
+      "inputs": {
+        "question": "Shares outstanding fell from 1000 to 950. Percent change?",
+        "facts": {
+          "a": 1000,
+          "b": 950,
+          "op": "growth"
+        }
+      },
+      "expected": "-5%",
+      "tags": [
+        "percent",
+        "negative"
+      ],
+      "output": "Step 1: compute from 1000 and 950.\nFinal answer: -5.0%",
+      "error": null,
+      "latency_s": 0.018322334999993473,
+      "cost_usd": 0.00039400000000000004,
+      "input_tokens": 194,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-006",
+      "trial": 0,
+      "inputs": {
+        "question": "Cash was 120 and 95. What is the decrease?",
+        "facts": {
+          "a": 120,
+          "b": 95,
+          "op": "diff"
+        }
+      },
+      "expected": "-25",
+      "tags": [
+        "difference",
+        "negative"
+      ],
+      "output": "Step 1: compute from 120 and 95.\nFinal answer: 25",
+      "error": null,
+      "latency_s": 0.019904002999965087,
+      "cost_usd": 0.00039,
+      "input_tokens": 190,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": false,
+          "parsed": true,
+          "abs_error": 50.0
+        }
+      },
+      "passed": false
+    },
+    {
+      "example_id": "fq-007",
+      "trial": 0,
+      "inputs": {
+        "question": "Gross profit 450 on sales 1500. Gross margin?",
+        "facts": {
+          "a": 450,
+          "b": 1500,
+          "op": "ratio"
+        }
+      },
+      "expected": "30%",
+      "tags": [
+        "percent",
+        "margin"
+      ],
+      "output": "Step 1: compute from 450 and 1500.\nFinal answer: 30.0%",
+      "error": null,
+      "latency_s": 0.016259077000029265,
+      "cost_usd": 0.00039099999999999996,
+      "input_tokens": 191,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-008",
+      "trial": 0,
+      "inputs": {
+        "question": "EPS went from 2.10 to 2.52. Growth?",
+        "facts": {
+          "a": 2.1,
+          "b": 2.52,
+          "op": "growth"
+        }
+      },
+      "expected": "20%",
+      "tags": [
+        "percent"
+      ],
+      "output": "Step 1: compute from 2.1 and 2.52.\nFinal answer: 20.0%",
+      "error": null,
+      "latency_s": 0.009867432999953962,
+      "cost_usd": 0.000388,
+      "input_tokens": 188,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-009",
+      "trial": 0,
+      "inputs": {
+        "question": "Capex 300, depreciation 200. Capex to depreciation ratio?",
+        "facts": {
+          "a": 300,
+          "b": 200,
+          "op": "ratio_raw"
+        }
+      },
+      "expected": "1.5",
+      "tags": [
+        "ratio"
+      ],
+      "output": "Step 1: compute from 300 and 200.\nFinal answer: 1.5",
+      "error": null,
+      "latency_s": 0.019140370999991774,
+      "cost_usd": 0.00039400000000000004,
+      "input_tokens": 194,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-010",
+      "trial": 0,
+      "inputs": {
+        "question": "Dividends 1.20 per share, EPS 4.00. Payout ratio?",
+        "facts": {
+          "a": 1.2,
+          "b": 4.0,
+          "op": "ratio"
+        }
+      },
+      "expected": "30%",
+      "tags": [
+        "percent"
+      ],
+      "output": "Step 1: compute from 1.2 and 4.0.\nFinal answer: 30.0%",
+      "error": null,
+      "latency_s": 0.014215503000002627,
+      "cost_usd": 0.000392,
+      "input_tokens": 192,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-011",
+      "trial": 0,
+      "inputs": {
+        "question": "Interest expense 50, EBIT 400. Interest coverage?",
+        "facts": {
+          "a": 400,
+          "b": 50,
+          "op": "ratio_raw"
+        }
+      },
+      "expected": "8",
+      "tags": [
+        "ratio"
+      ],
+      "output": "Step 1: compute from 400 and 50.\nFinal answer: 8.0",
+      "error": null,
+      "latency_s": 0.02013462200000049,
+      "cost_usd": 0.000392,
+      "input_tokens": 192,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-012",
+      "trial": 0,
+      "inputs": {
+        "question": "Inventory rose from 800 to 1000. Growth?",
+        "facts": {
+          "a": 800,
+          "b": 1000,
+          "op": "growth"
+        }
+      },
+      "expected": "25%",
+      "tags": [
+        "percent"
+      ],
+      "output": "Step 1: compute from 800 and 1000.\nFinal answer: 25.0%",
+      "error": null,
+      "latency_s": 0.017735441000013452,
+      "cost_usd": 0.00039,
+      "input_tokens": 190,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-013",
+      "trial": 0,
+      "inputs": {
+        "question": "Revenue 12,500 and 11,000. Change in revenue?",
+        "facts": {
+          "a": 12500,
+          "b": 11000,
+          "op": "diff"
+        }
+      },
+      "expected": "-1500",
+      "tags": [
+        "difference",
+        "negative",
+        "large"
+      ],
+      "output": "Step 1: compute from 12500 and 11000.\nFinal answer: 1500",
+      "error": null,
+      "latency_s": 0.012875474999987091,
+      "cost_usd": 0.00039099999999999996,
+      "input_tokens": 191,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": false,
+          "parsed": true,
+          "abs_error": 3000.0
+        }
+      },
+      "passed": false
+    },
+    {
+      "example_id": "fq-014",
+      "trial": 0,
+      "inputs": {
+        "question": "Free cash flow 900 on revenue 6000. FCF margin?",
+        "facts": {
+          "a": 900,
+          "b": 6000,
+          "op": "ratio"
+        }
+      },
+      "expected": "15%",
+      "tags": [
+        "percent",
+        "margin"
+      ],
+      "output": "Step 1: compute from 900 and 6000.\nFinal answer: 15.0%",
+      "error": null,
+      "latency_s": 0.015869640999994772,
+      "cost_usd": 0.00039099999999999996,
+      "input_tokens": 191,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-015",
+      "trial": 0,
+      "inputs": {
+        "question": "Assets 20,000, liabilities 14,000. Liabilities to assets?",
+        "facts": {
+          "a": 14000,
+          "b": 20000,
+          "op": "ratio_raw"
+        }
+      },
+      "expected": "0.7",
+      "tags": [
+        "ratio",
+        "large"
+      ],
+      "output": "Step 1: compute from 14000 and 20000.\nFinal answer: 0.7",
+      "error": null,
+      "latency_s": 0.018419672999982595,
+      "cost_usd": 0.00039400000000000004,
+      "input_tokens": 194,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    },
+    {
+      "example_id": "fq-016",
+      "trial": 0,
+      "inputs": {
+        "question": "Headcount went from 250 to 300. Growth?",
+        "facts": {
+          "a": 250,
+          "b": 300,
+          "op": "growth"
+        }
+      },
+      "expected": "20%",
+      "tags": [
+        "percent"
+      ],
+      "output": "Step 1: compute from 250 and 300.\nFinal answer: 20.0%",
+      "error": null,
+      "latency_s": 0.01884965099998226,
+      "cost_usd": 0.000389,
+      "input_tokens": 189,
+      "output_tokens": 40,
+      "scores": {
+        "numeric_match": {
+          "correct": true,
+          "parsed": true,
+          "abs_error": 0.0
+        }
+      },
+      "passed": true
+    }
+  ],
+  "metrics": {
+    "n_examples": 16,
+    "n_records": 16,
+    "numeric_match/abs_error": 190.625,
+    "numeric_match/correct": 0.875,
+    "numeric_match/parsed": 1.0,
+    "numeric_match/correct_ci": [
+      0.6875,
+      1.0
+    ],
+    "pass_rate": 0.875,
+    "pass_rate_ci": [
+      0.6875,
+      1.0
+    ],
+    "error_rate": 0.0,
+    "latency_p50_s": 0.018028888000003462,
+    "latency_p95_s": 0.02041269849999594,
+    "cost_total_usd": 0.006276,
+    "cost_per_example_usd": 0.00039225,
+    "tokens_total": 3716
+  },
+  "slices": {
+    "difference": {
+      "n": 3,
+      "pass_rate": 0.3333333333333333,
+      "error_rate": 0.0
+    },
+    "large": {
+      "n": 2,
+      "pass_rate": 0.5,
+      "error_rate": 0.0
+    },
+    "margin": {
+      "n": 3,
+      "pass_rate": 1.0,
+      "error_rate": 0.0
+    },
+    "negative": {
+      "n": 3,
+      "pass_rate": 0.3333333333333333,
+      "error_rate": 0.0
+    },
+    "percent": {
+      "n": 9,
+      "pass_rate": 1.0,
+      "error_rate": 0.0
+    },
+    "ratio": {
+      "n": 4,
+      "pass_rate": 1.0,
+      "error_rate": 0.0
+    }
+  },
+  "primaries": [
+    "numeric_match/correct"
+  ],
+  "config": {
+    "run": {
+      "concurrency": 8,
+      "timeout_s": 120,
+      "retries": 1,
+      "trials": 1,
+      "limit": null,
+      "tags": null
+    },
+    "trackers": [
+      "local"
+    ],
+    "output_dir": "eval_results",
+    "gate": {
+      "thresholds": {
+        "numeric_match/correct": 0.8
+      },
+      "max_drop": 0.02,
+      "alpha": 0.05,
+      "baseline": "baselines/finqa.json"
+    },
+    "name": "finqa-numeric",
+    "dataset": "finqa.jsonl",
+    "target": "model:predict",
+    "target_kwargs": {
+      "version": "v1"
+    },
+    "scorers": [
+      {
+        "type": "numeric_match",
+        "rel_tol": 0.01
+      }
+    ],
+    "wandb": {
+      "project": "evals-finqa"
+    }
+  },
+  "started_at": 1797832211.9238546,
+  "duration_s": 0.039764404296875,
+  "extras": {}
+}

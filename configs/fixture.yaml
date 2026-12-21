@@ -1,0 +1,17 @@
+# Offline smoke config: fictional 3-company corpus, no model downloads, no Ollama.
+# Scores from this config test the plumbing only; they are not results.
+text_dir: ../data/fixture/text
+index_dir: ../data/fixture/index
+chunking: {words: 80, overlap: 20}
+embedder: {type: hashing}
+retrieval:
+  mode: hybrid
+  k: 5
+  candidates: 30
+  rerank: null
+llm: {model: fake}
+agent:
+  type: plain              # plain | langgraph (graph with a self-check loop)
+  max_steps: 6
+  max_revisions: 1         # langgraph: extra attempts after a failed self-check
+  check_claims: true       # langgraph: judge each claim against cited passages before answering
