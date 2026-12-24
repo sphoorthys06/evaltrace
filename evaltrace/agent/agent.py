@@ -28,6 +28,27 @@ Rules:
 5. If the filings do not contain the answer, say "I cannot find this in the filings." Do not guess.
 6. Keep the final answer short: the answer first, then one or two supporting sentences."""
 
+SYSTEM_PROMPT_V2 = SYSTEM_PROMPT + """
+
+Extra rules (v2, from the eval's failure analysis):
+7. Any number you compute (sum, difference, percent change, ratio), even a simple one, must come
+   from a calculator call. Never write a computed number you did not get from the calculator.
+8. For a question about two companies or two years, call search_docs separately for each one,
+   with the company and year filters, before you compare.
+9. Prefer exact figures from tables over rounded figures in the text (e.g. 1,436 over "$1.4 billion").
+10. Keep units straight: if a table says "in millions", write "$1,436 million", never "$1,436,000,000 million".
+11. Your first sentence states the answer. For a comparison, it names the winner first:
+    "Apple had higher revenue than Microsoft in fiscal 2024." """
+
+SYSTEM_PROMPT_V3 = SYSTEM_PROMPT + """
+
+Extra rules (v3: only the v2 rules that helped in the ablation):
+7. Any number you compute (sum, difference, percent change, ratio), even a simple one, must come
+   from a calculator call. Never write a computed number you did not get from the calculator.
+8. Prefer exact figures from tables over rounded figures in the text (e.g. 1,436 over "$1.4 billion")."""
+
+PROMPTS = {"v1": SYSTEM_PROMPT, "v2": SYSTEM_PROMPT_V2, "v3": SYSTEM_PROMPT_V3}
+
 TOOLS = [
     {"type": "function", "function": {
         "name": "search_docs",
@@ -69,13 +90,29 @@ def safe_calc(expr: str) -> float:
     return float(ev(ast.parse(expr, mode="eval")))
 
 
-CITE_RE = re.compile(r"\[([A-Za-z0-9._\-]+#[A-Za-z0-9._\-]+)\]")
+CHUNK_ID = r"[A-Za-z0-9._\-]+#[A-Za-z0-9._\-]+"
+
+
+class _CiteFinder:
+    """Citation ids in an answer. Models write [A] [B], [A, B] and [A; B]; accept all three."""
+    BRACKET = re.compile(r"\[([^\[\]]*#[^\[\]]*)\]")
+    ID = re.compile(CHUNK_ID)
+
+    def findall(self, text: str) -> list[str]:
+        out: list[str] = []
+        for group in self.BRACKET.findall(text or ""):
+            out += self.ID.findall(group)
+        return out
+
+
+CITE_RE = _CiteFinder()
 
 
 class RagAgent:
     def __init__(self, llm, retriever: Retriever, max_steps: int = 6, k: int = 5,
-                 max_passage_chars: int = 1500):
+                 max_passage_chars: int = 1500, system_prompt: str = SYSTEM_PROMPT):
         self.llm, self.retriever, self.max_steps, self.k = llm, retriever, max_steps, k
+        self.system_prompt = system_prompt
         self.max_chars = max_passage_chars
 
     def _search(self, args: dict[str, Any], trace: Trace) -> str:
@@ -93,7 +130,7 @@ class RagAgent:
     def run(self, question: str) -> Trace:
         t0 = time.perf_counter()
         trace = Trace(answer="", model=getattr(self.llm, "model", ""))
-        messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM_PROMPT},
+        messages: list[dict[str, Any]] = [{"role": "system", "content": self.system_prompt},
                                           {"role": "user", "content": f"Question: {question}"}]
         for _ in range(self.max_steps):
             reply = self.llm.chat(messages, tools=TOOLS)

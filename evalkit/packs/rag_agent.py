@@ -65,6 +65,18 @@ def _declined(answer: str) -> bool:
     return bool(_REFUSAL.search(answer or ""))
 
 
+_BRACKET = re.compile(r"\[([^\[\]]*#[^\[\]]*)\]")
+_CHUNK = re.compile(r"[A-Za-z0-9._\-]+#[A-Za-z0-9._\-]+")
+
+
+def _citations(tr: dict[str, Any]) -> list[str]:
+    """Cited ids, read from the answer itself ([A] [B], [A, B] and [A; B] all count), merged
+    with what the system reported. Reading the text keeps scoring independent of the system's
+    own parser, which is the thing under test."""
+    from_text = [i for g in _BRACKET.findall(tr.get("answer", "") or "") for i in _CHUNK.findall(g)]
+    return list(dict.fromkeys(from_text + list(tr.get("citations") or [])))
+
+
 def _retrieved_ids(tr: dict[str, Any]) -> list[str]:
     seen: list[str] = []
     for st in tr.get("steps", []):
@@ -265,7 +277,7 @@ class RagCitations(Scorer):
         ans = tr.get("answer", "") or ""
         if not _answerable(exp) or _declined(ans):
             return NA
-        cites = tr.get("citations") or []
+        cites = _citations(tr)
         ctx = tr.get("contexts", {})
         seen = [c for c in cites if c in ctx]
         has_ev = bool(exp.get("evidence") or exp.get("relevant_ids"))
@@ -320,7 +332,7 @@ class RagFaithfulness(Scorer):
         if _declined(ans):
             return NA
         ctx = tr.get("contexts", {})
-        ids = [c for c in (tr.get("citations") or []) if c in ctx] if self.cited_only else []
+        ids = [c for c in _citations(tr) if c in ctx] if self.cited_only else []
         ids = ids or list(ctx)
         passages = "\n\n".join(f"[{i}] {ctx[i]}" for i in ids)[: self.max_ctx]
         # calculator results count as evidence too

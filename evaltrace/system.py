@@ -13,7 +13,7 @@ from typing import Any
 
 import yaml
 
-from .agent.agent import RagAgent
+from .agent.agent import PROMPTS, RagAgent
 from .ingest.chunk import chunk_document
 from .llm.clients import make_llm
 from .retrieval.index import CrossEncoderReranker, HashingEmbedder, Index, Retriever, SentenceTransformerEmbedder
@@ -70,19 +70,22 @@ def build_agent(cfg: dict[str, Any]) -> RagAgent:
     retriever = Retriever(index, mode=r.get("mode", "hybrid"), reranker=rer, candidates=r.get("candidates", 30))
     a = cfg.get("agent", {})
     llm = make_llm(cfg["llm"])
+    prompt = PROMPTS[a.get("prompt", "v1")]
     if a.get("type", "plain") == "langgraph":
         from .agent.langgraph_agent import LangGraphRagAgent
         return LangGraphRagAgent(llm, retriever, max_steps=a.get("max_steps", 6), k=r.get("k", 5),
                                  max_revisions=a.get("max_revisions", 1), check_claims=a.get("check_claims", True),
-                                 max_claims=a.get("max_claims", 3))
-    return RagAgent(llm, retriever, max_steps=a.get("max_steps", 6), k=r.get("k", 5))
+                                 max_claims=a.get("max_claims", 3), system_prompt=prompt)
+    return RagAgent(llm, retriever, max_steps=a.get("max_steps", 6), k=r.get("k", 5), system_prompt=prompt)
 
 
 def apply_overrides(cfg: dict[str, Any], model: str | None = None, retrieval_mode: str | None = None,
                     rerank: str | bool | None = None, k: int | None = None,
                     agent: str | None = None, check_claims: bool | None = None,
-                    max_revisions: int | None = None) -> dict[str, Any]:
+                    max_revisions: int | None = None, prompt: str | None = None) -> dict[str, Any]:
     cfg = copy.deepcopy(cfg)
+    if prompt:
+        cfg.setdefault("agent", {})["prompt"] = prompt
     if agent:
         cfg.setdefault("agent", {})["type"] = agent
     if check_claims is not None:

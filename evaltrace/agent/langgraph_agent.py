@@ -57,10 +57,11 @@ def _claims(answer: str) -> list[str]:
 class LangGraphRagAgent:
     def __init__(self, llm, retriever: Retriever, max_steps: int = 6, k: int = 5,
                  max_revisions: int = 1, check_claims: bool = True, max_claims: int = 3,
-                 max_passage_chars: int = 1500):
+                 max_passage_chars: int = 1500, system_prompt: str = SYSTEM_PROMPT):
         self.llm, self.retriever, self.max_steps, self.k = llm, retriever, max_steps, k
         self.max_revisions, self.check_claims, self.max_chars = max_revisions, check_claims, max_passage_chars
-        self.max_claims = max_claims  # cap judge calls per draft so verify can't blow the latency budget
+        self.max_claims = max_claims
+        self.system_prompt = system_prompt  # cap judge calls per draft so verify can't blow the latency budget
         self.graph = self._build()
 
     # ------------------------------------------------------------------ graph
@@ -173,7 +174,7 @@ class LangGraphRagAgent:
     def run(self, question: str) -> Trace:
         t0 = time.perf_counter()
         trace = Trace(answer="", model=getattr(self.llm, "model", ""), framework="langgraph")
-        state: State = {"messages": [{"role": "system", "content": SYSTEM_PROMPT},
+        state: State = {"messages": [{"role": "system", "content": self.system_prompt},
                                      {"role": "user", "content": f"Question: {question}"}],
                         "trace": trace, "draft": "", "revisions": 0, "issues": []}
         final = self.graph.invoke(state, {"recursion_limit": 4 * self.max_steps + 10})

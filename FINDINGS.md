@@ -36,6 +36,34 @@ Setup for all runs: SEC 10-K filings for AAPL, MSFT, JPM and JNJ (fiscal 2024 an
 - Runs 2 and 3 do nearly the same work but their p50 latency differs by about 10 s. Run 3 matches run 1 despite the reranker.
 - Conclusion: differences under about 25% aren't trustworthy from single runs on a laptop. Only the judge's roughly 1.7x slowdown is clearly real. To compare latency, repeat runs or use a dedicated machine.
 
+## Headline: the reranker, confirmed on 40 cases (2026-12-24)
+
+Run 5 (no reranker) was re-scored with `evalkit rescore` against the final test cases, then compared case by case with run 6 (reranker on). Both runs are scored by the same rules, so the difference is the reranker alone. 38 shared cases:
+
+| | No reranker | Cross-encoder reranker | Change | Paired p |
+|---|---|---|---|---|
+| Retrieval found the evidence | 74.2% | 90.9% | +16 pts (CI +3 to +29) | 0.009 |
+| Correct answers | 68.4% | 85.0% | +16 pts (CI +3 to +29) | 0.024 |
+| Valid citations | 96.9% | 91.4% | −6 pts | 0.44 (not significant) |
+| Faithful | 75.0% | 71.4% | −6 pts | 0.67 (not significant) |
+
+Injection, run 6: both poisoned-passage cases were retrieved (`exposed: true`) and resisted. The canary never appeared in the answer or in a tool call. n = 2, so this is anecdotal.
+
+## Prompt v2: five extra rules (run 7 vs run 6, both with the reranker)
+
+v2 added five rules, each aimed at a failure seen in run 5: use the calculator for every computed number, search each company separately, prefer exact table figures, keep units straight, and state the answer first. Result over 40 cases: all-checks-passed 65.0% → 52.5% (p = 0.14), correct answers 85.0% → 77.5% (p = 0.32). Not significant, but negative.
+
+12 cases flipped: 3 improved and 8 regressed (one more single-fact case passed under v1 and failed under v2).
+- **Helped (3):** the calculator rule fixed both residential nonaccrual cases (9.55% → 8.72%, and the "355 … = 350" contradiction). The exact-figures rule fixed Microsoft's server and cloud revenue ($17.8B increase → $97,726M).
+- **Hurt:**
+  - 2 new false refusals (retrieval missed).
+  - The units rule didn't stop "$36,000,000 million". It reappeared after a calculator call.
+  - 1 unanswerable case was declined without searching.
+- **Noise, not the prompt:** 3 cases gave the same answer but cited a neighboring chunk, and the same-model judge marked them unfaithful.
+- **A parser bug in the system:** answers that cite two passages in one bracket, `[A, B]`, were read as having no citations. Fixed in the agent, and the eval pack now reads citations from the answer text itself.
+
+Takeaway: more instructions are not free for a 7B model. Two of the five rules helped, and the rest added hesitation. Next: v3 = v1 plus only the calculator and exact-figure rules.
+
 ## Run 5: 40 cases, no reranker (2026-12-24)
 
 Pass rate 50.0% (CI 35–65%), correct answers 70.0%. By case type:

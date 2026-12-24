@@ -3,6 +3,7 @@
   evalkit run CONFIG [--set run.limit=20] [--tracker local --tracker wandb] [--baseline PATH] [--save-baseline]
   evalkit compare BASELINE.json CANDIDATE.json [--max-drop 0.02]
   evalkit report RESULT.json
+  evalkit rescore OLD_RESULT.json CONFIG [--keep rag_faithfulness]
   evalkit kappa LABELS.csv
   evalkit scorers
 
@@ -94,6 +95,23 @@ def cmd_report(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_rescore(a: argparse.Namespace) -> int:
+    from .config import build_evaluator
+    from .runner import rescore
+    cfg = load_config(a.config, list(a.set or []) + ["trackers=[local]"])
+    ev = build_evaluator(cfg)  # for the current dataset and scorers; the system is not run
+    old = EvalResult.load(a.result)
+    new = rescore(old, ev.dataset, ev.scorers, keep=a.keep or [])
+    out = Path(a.result).with_name(Path(a.result).stem + "_rescored.json")
+    new.save(out)
+    m = new.metrics
+    print(f"Rescored {old.run_id} on the current test set ({len(new.records)} cases) -> {out}")
+    print(f"pass rate {m['pass_rate']:.1%}")
+    for key in new.primaries:
+        print(f"  {key}: {m[key]:.1%}" if key in m else f"  {key}: n/a")
+    return 0
+
+
 def cmd_kappa(a: argparse.Namespace) -> int:
     from .agreement import agreement_report
     r = agreement_report(a.labels_csv, a.human, a.judge)
@@ -123,6 +141,12 @@ def main(argv: list[str] | None = None) -> int:
     rp = sub.add_parser("report")
     rp.add_argument("result")
     rp.set_defaults(fn=cmd_report)
+    rs = sub.add_parser("rescore", help="re-score an old run's saved answers with the current cases/scorers")
+    rs.add_argument("result")
+    rs.add_argument("config")
+    rs.add_argument("--keep", nargs="*", help="scorer names whose old scores to reuse, e.g. rag_faithfulness")
+    rs.add_argument("--set", action="append")
+    rs.set_defaults(fn=cmd_rescore)
     k = sub.add_parser("kappa", help="agreement between human labels and the LLM judge")
     k.add_argument("labels_csv")
     k.add_argument("--human", default="human")

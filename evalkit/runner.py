@@ -119,3 +119,49 @@ class Evaluator:
             bool(rec.scores[s.name].get(s.primary)) for s in self.scorers
             if s.primary and not rec.scores[s.name].get("na"))
         return rec
+
+
+async def _rescore(result: EvalResult, dataset: Dataset, scorers: Sequence[Scorer], keep: Sequence[str]) -> EvalResult:
+    examples = {e.id: e for e in dataset}
+    recs = []
+    for old in result.records:
+        ex = examples.get(old.example_id)
+        if ex is None:  # case removed from the test set since that run
+            continue
+        rec = Record(example_id=ex.id, trial=old.trial, inputs=ex.inputs, expected=ex.expected, tags=ex.tags,
+                     output=old.output, error=old.error, latency_s=old.latency_s, cost_usd=old.cost_usd,
+                     input_tokens=old.input_tokens, output_tokens=old.output_tokens)
+        for s in scorers:
+            if s.name in keep and s.name in old.scores:
+                rec.scores[s.name] = old.scores[s.name]
+                continue
+            if rec.error is not None:
+                probe = await s.ascore(ex, None)
+                rec.scores[s.name] = {"na": True} if probe.get("na") else ({s.primary: False} if s.primary else {})
+                continue
+            try:
+                rec.scores[s.name] = await s.ascore(ex, rec.output)
+            except Exception as e:  # noqa: BLE001
+                rec.scores[s.name] = {s.primary: False, "scorer_error": f"{type(e).__name__}: {e}"} if s.primary else {}
+        rec.passed = rec.error is None and all(
+            bool(rec.scores[s.name].get(s.primary)) for s in scorers if s.primary and not rec.scores[s.name].get("na"))
+        recs.append(rec)
+    new = EvalResult(name=f"{result.name}-rescored", run_id=f"{result.run_id}r", dataset=dataset.name,
+                     dataset_version=dataset.version, target=result.target, records=recs,
+                     primaries=[f"{s.name}/{s.primary}" for s in scorers if s.primary],
+                     config={**result.config, "rescored_from": result.run_id, "kept_scores": list(keep)},
+                     duration_s=result.duration_s)
+    triples = [(examples[r.example_id], r.output, r.scores) for r in recs]
+    aggs: dict[str, Any] = {}
+    for s in scorers:
+        for k, v in s.aggregate(triples).items():
+            aggs[f"{s.name}/{k}"] = v
+    new.compute(aggs)
+    return new
+
+
+def rescore(result: EvalResult, dataset: Dataset, scorers: Sequence[Scorer], keep: Sequence[str] = ()) -> EvalResult:
+    """Score an earlier run's saved outputs with the current test cases and scorers, without
+    re-running the system. Use it after fixing gold answers or a scorer, so that old and new
+    runs are compared under the same rules. `keep` reuses old scores (e.g. an expensive judge)."""
+    return asyncio.run(_rescore(result, dataset, scorers, keep))

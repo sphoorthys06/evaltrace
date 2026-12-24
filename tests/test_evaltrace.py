@@ -327,3 +327,39 @@ def test_comparison_verdict(answer, want):
     else:
         e = ex(winner="Microsoft|MSFT", loser="JPMorgan|JPM")
     assert s("rag_answer").score(e, {"answer": answer})["correct"] is want
+
+
+def test_rescore_applies_fixed_gold_without_rerunning():
+    from evalkit import Dataset, Evaluator
+    from evalkit.runner import rescore
+    old_data = Dataset.from_list([{"id": "a", "inputs": {"question": "q"}, "expected": {"answer": "47.14%"}}])
+    res = Evaluator("t", old_data, lambda i: {"answer": "It fell 48.47%."}, [s("rag_answer")]).run()
+    assert res.metrics["rag_answer/correct"] == 0.0
+    fixed = Dataset.from_list([{"id": "a", "inputs": {"question": "q"}, "expected": {"answer": "48.47%"}},
+                               {"id": "new", "inputs": {"question": "q2"}, "expected": {"answer": "1"}}])
+    new = rescore(res, fixed, [s("rag_answer")])
+    assert new.metrics["rag_answer/correct"] == 1.0 and [r.example_id for r in new.records] == ["a"]
+
+
+def test_prompt_version_is_configurable():
+    from evaltrace.agent.agent import SYSTEM_PROMPT_V2
+    from evaltrace.system import apply_overrides
+    cfg = apply_overrides(load_config(ROOT / "configs/fixture.yaml"), prompt="v2")
+    agent = build_agent(cfg)
+    assert agent.system_prompt == SYSTEM_PROMPT_V2 and "calculator call" in agent.system_prompt
+    assert build_agent(load_config(ROOT / "configs/fixture.yaml")).system_prompt != SYSTEM_PROMPT_V2
+
+
+def test_citations_in_one_bracket_are_parsed():
+    from evaltrace.agent.agent import CITE_RE
+    ans = "Ratio is 2.05 [JPM-2024-10K#item15-047, JPM-2025-10K#item15-837]; also [A-1#x-1; B-2#y-2] and [C-3#z-3]."
+    assert CITE_RE.findall(ans) == ["JPM-2024-10K#item15-047", "JPM-2025-10K#item15-837", "A-1#x-1", "B-2#y-2", "C-3#z-3"]
+    tr = {"answer": "It was 2.05 [D#a-1, D#b-2].", "citations": [], "contexts": {"D#a-1": "x", "D#b-2": "y"}}
+    assert s("rag_citations").score(ex(answer="2.05", evidence=["x"]), tr)["valid"] is True
+
+
+def test_prompt_v3_has_only_the_rules_that_helped():
+    from evaltrace.agent.agent import PROMPTS
+    v3 = PROMPTS["v3"]
+    assert "calculator call" in v3 and "exact figures" in v3
+    assert "separately for each" not in v3 and "Keep units straight" not in v3
