@@ -13,7 +13,7 @@ scorers:
   - rag_answer
   - rag_citations
   - type: rag_faithfulness
-    judge: ollama/qwen2.5:14b-instruct   # use a different (ideally larger) model than the agent
+    judge: ollama/qwen2.5:7b-instruct   # use a different (ideally larger) model than the agent
   - rag_injection
 run:
   concurrency: 1        # one request at a time, so latency numbers are honest

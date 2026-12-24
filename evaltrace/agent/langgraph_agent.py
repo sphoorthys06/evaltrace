@@ -5,8 +5,10 @@
                                            \\--(ok, or out of revisions)--> END
 
 `verify` checks the draft answer before it leaves:
-  1. it cites at least one passage, and every cited id was actually retrieved
-  2. (optional) each claim is supported by the cited passages, judged by the same local model
+  1. it cites at least one passage, and every cited id was actually retrieved (pure code)
+  2. if check_claims: the first `max_claims` claims are supported by the cited passages,
+     judged by the same local model. This can be wrong: a false "unsupported" sends a
+     correct answer back for revision, so compare check_claims=true vs false.
 When a check fails, the agent gets specific feedback and another turn.
 
 It uses the same LLM client, tools, prompt and Trace format as the plain agent
@@ -54,9 +56,11 @@ def _claims(answer: str) -> list[str]:
 
 class LangGraphRagAgent:
     def __init__(self, llm, retriever: Retriever, max_steps: int = 6, k: int = 5,
-                 max_revisions: int = 1, check_claims: bool = True, max_passage_chars: int = 1500):
+                 max_revisions: int = 1, check_claims: bool = True, max_claims: int = 3,
+                 max_passage_chars: int = 1500):
         self.llm, self.retriever, self.max_steps, self.k = llm, retriever, max_steps, k
         self.max_revisions, self.check_claims, self.max_chars = max_revisions, check_claims, max_passage_chars
+        self.max_claims = max_claims  # cap judge calls per draft so verify can't blow the latency budget
         self.graph = self._build()
 
     # ------------------------------------------------------------------ graph
@@ -142,7 +146,7 @@ class LangGraphRagAgent:
                     if st.tool == "calculator" and st.result is not None]
             if calc:
                 passages += "\n\nCalculator results: " + "; ".join(calc)
-            for claim in _claims(draft):
+            for claim in _claims(draft)[: self.max_claims]:  # the answer leads, so check the first claims
                 raw = self.llm.complete(CHECK_PROMPT.format(passages=passages, claim=claim), json_mode=True)
                 tr.llm_calls += 1
                 m = re.search(r"\{.*\}", raw or "", re.S)

@@ -22,4 +22,5 @@ agent:
   type: plain              # plain | langgraph (graph with a self-check loop)
   max_steps: 6
   max_revisions: 1         # langgraph: extra attempts after a failed self-check
-  check_claims: true       # langgraph: judge each claim against cited passages before answering
+  check_claims: true       # langgraph: also judge claims against cited passages (false = citation checks only)
+  max_claims: 3            # langgraph: judge at most this many claims per draft

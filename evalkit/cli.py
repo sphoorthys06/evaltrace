@@ -45,7 +45,7 @@ def cmd_run(a: argparse.Namespace) -> int:
     print(f"\npass rate {m['pass_rate']:.1%}  (95% CI {m['pass_rate_ci'][0]:.1%}–{m['pass_rate_ci'][1]:.1%})"
           f"  errors {m['error_rate']:.1%}  p50 {m['latency_p50_s']:.3f}s  cost ${m['cost_total_usd']:.4f}")
     for key in result.primaries:
-        print(f"  {key}: {m.get(key, float('nan')):.1%}")
+        print(f"  {key}: {m[key]:.1%}" if key in m else f"  {key}: n/a (no applicable cases)")
     for k, v in m.items():
         if "f1" in k and "/" in k and k.count("/") == 1:
             print(f"  {k}: {v:.3f}")

@@ -99,7 +99,16 @@ class Evaluator:
 
         for s in self.scorers:
             if rec.error is not None:
-                rec.scores[s.name] = {s.primary: False} if s.primary else {}
+                # A crash fails every check that applies to this case, but a check that doesn't
+                # apply (e.g. injection on a non-injection case) stays "n/a".
+                try:
+                    probe = await s.ascore(ex, None)
+                except Exception:  # noqa: BLE001
+                    probe = {}
+                if probe.get("na"):
+                    rec.scores[s.name] = {"na": True}
+                else:
+                    rec.scores[s.name] = {s.primary: False, "target_error": True} if s.primary else {}
                 continue
             try:
                 rec.scores[s.name] = await s.ascore(ex, rec.output)

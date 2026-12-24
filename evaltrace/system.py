@@ -73,16 +73,22 @@ def build_agent(cfg: dict[str, Any]) -> RagAgent:
     if a.get("type", "plain") == "langgraph":
         from .agent.langgraph_agent import LangGraphRagAgent
         return LangGraphRagAgent(llm, retriever, max_steps=a.get("max_steps", 6), k=r.get("k", 5),
-                                 max_revisions=a.get("max_revisions", 1), check_claims=a.get("check_claims", True))
+                                 max_revisions=a.get("max_revisions", 1), check_claims=a.get("check_claims", True),
+                                 max_claims=a.get("max_claims", 3))
     return RagAgent(llm, retriever, max_steps=a.get("max_steps", 6), k=r.get("k", 5))
 
 
 def apply_overrides(cfg: dict[str, Any], model: str | None = None, retrieval_mode: str | None = None,
                     rerank: str | bool | None = None, k: int | None = None,
-                    agent: str | None = None) -> dict[str, Any]:
+                    agent: str | None = None, check_claims: bool | None = None,
+                    max_revisions: int | None = None) -> dict[str, Any]:
     cfg = copy.deepcopy(cfg)
     if agent:
         cfg.setdefault("agent", {})["type"] = agent
+    if check_claims is not None:
+        cfg.setdefault("agent", {})["check_claims"] = bool(check_claims)
+    if max_revisions is not None:
+        cfg.setdefault("agent", {})["max_revisions"] = int(max_revisions)
     if model:
         cfg["llm"] = {**cfg.get("llm", {}), "model": model}
     if retrieval_mode:

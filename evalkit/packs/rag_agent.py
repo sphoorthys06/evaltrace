@@ -145,20 +145,57 @@ class AgentTrajectory(Scorer):
 
 @register("rag_answer")
 class RagAnswer(Scorer):
-    """Correct answer for answerable cases; a clear decline for unanswerable ones."""
-    primary = "correct"
+    """Correct answer for answerable cases; a clear decline for unanswerable ones.
 
-    def __init__(self, rel_tol: float = 0.02, **kw):
+    Numeric answers are judged by the answer's *headline* number: the first number of the
+    same kind as the gold (a percentage for a % gold, otherwise an amount), after removing
+    dates, years and citation ids. Answers must lead with the answer (prompt rule 6), so
+    "decreased by 355 ... 4,015 - 3,665 = 350" fails on 355 instead of passing on 350.
+
+    Units are read: "$1.0 billion", "$1,000 million" and "1,000" (gold convention: money in
+    millions) all match 1000, but "$36,000,000 million" ($36 trillion) does not match 36.
+    Tolerance: rel_tol, or the rounding of the number as written ("22.1%" vs 22.08%).
+    Signs are compared by size, because direction is usually in words ("fell 51.22%").
+    """
+    primary = "correct"
+    SCALE = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "bn": 1e9, "trillion": 1e12}
+    GOLD_UNITS = (1e6, 1e9, 1e3, 1.0)   # a bare money gold may be in millions, billions, thousands or units
+    NUMERIC = re.compile(r"\s*-?\$?\(?[\d,]*\.?\d+\)?\s*%?\s*")
+    NUM = re.compile(r"(?<![\w.])(\()?(-)?\s?(\$)?\s?(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)\)?"
+                     r"\s*(%|percent\b|per cent\b|thousand\b|million\b|billion\b|bn\b|trillion\b)?", re.I)
+    DATE = re.compile(r"\b(jan(uary)?|feb(ruary)?|mar(ch)?|apr(il)?|may|june?|july?|aug(ust)?|sept?(ember)?|"
+                      r"oct(ober)?|nov(ember)?|dec(ember)?)\.?\s+\d{1,2}(st|nd|rd|th)?(,?\s*\d{4})?", re.I)
+    NOISE = re.compile(r"\[[^\]]*#[^\]]*\]|\bitem\s+\d+[a-c]?\b|\b10-[kq]\b|\bq[1-4]\b|\bfy\s?\d{2,4}\b", re.I)
+
+    def __init__(self, rel_tol: float = 0.005, **kw):
         super().__init__(**kw)
         self.tol = rel_tol
 
-    SCALES = (1, 0.01, 100, 1e3, 1e-3, 1e6, 1e-6)  # 5% vs 0.05; "$391,035 million" vs 391.035 billion
-    NUMERIC = re.compile(r"\s*-?\$?\(?[\d,]*\.?\d+\)?\s*%?\s*")
+    @classmethod
+    def numbers(cls, text: str) -> list[dict[str, Any]]:
+        """Every number in the answer with its kind and value, in order."""
+        text = cls.NOISE.sub(" ", cls.DATE.sub(" ", text or ""))
+        out = []
+        for m in cls.NUM.finditer(text):
+            paren, minus, dollar, digits, unit = m.groups()
+            unit = (unit or "").lower()
+            raw = float(digits.replace(",", ""))
+            decimals = len(digits.split(".")[1]) if "." in digits else 0
+            is_year = (not dollar and not unit and "," not in digits and decimals == 0 and 1900 <= raw <= 2100)
+            if is_year:
+                continue
+            pct = unit in ("%", "percent", "per cent")
+            mult = cls.SCALE.get(unit, 1.0)
+            out.append({"value": raw * mult, "raw": raw, "pct": pct, "scaled": mult != 1.0,
+                        "round_tol": 0.5 * 10 ** -decimals * mult, "negative": bool(minus or paren),
+                        "text": m.group(0).strip()})
+        return out
 
-    def _num_ok(self, pred: float | None, gold: float) -> bool:
-        if pred is None:
-            return False
-        return any(abs(pred * s - gold) <= max(1e-9, self.tol * abs(gold)) for s in self.SCALES)
+    def _matches(self, n: dict[str, Any], gold: float) -> bool:
+        g = abs(gold)
+        if n["scaled"]:  # "1.0 billion": compare as absolute amounts, gold in any of the usual units
+            return any(abs(n["value"] - g * u) <= max(self.tol * g * u, n["round_tol"]) for u in self.GOLD_UNITS)
+        return abs(n["value"] - g) <= max(self.tol * g, n["round_tol"], 1e-9)
 
     def score(self, example, output):
         exp, tr = _exp(example), _trace(output)
@@ -172,9 +209,16 @@ class RagAnswer(Scorer):
         if isinstance(gold, (int, float)) and not isinstance(gold, bool) or (
                 isinstance(gold, str) and self.NUMERIC.fullmatch(gold)):
             g = parse_number(gold)
-            # check every number in the answer: answers often add context around the figure
-            nums = [parse_number(m) for m in re.findall(r"-?\$?\(?\d[\d,]*\.?\d*\)?%?", ans)]
-            return {"correct": any(self._num_ok(n, g) for n in nums), "declined": False, "kind": "numeric"}
+            gold_pct = isinstance(gold, str) and "%" in gold
+            nums = [n for n in self.numbers(ans) if n["pct"] == gold_pct]
+            if not nums and gold_pct:  # "0.67" written as a fraction for a 67% gold
+                nums = [dict(n, value=n["value"] * 100, round_tol=n["round_tol"] * 100)
+                        for n in self.numbers(ans) if not n["scaled"]]
+            headline = nums[0] if nums else None
+            ok = headline is not None and self._matches(headline, g)
+            return {"correct": ok, "declined": False, "kind": "numeric",
+                    "headline": headline["text"] if headline else None,
+                    "gold_appears_later": (not ok) and any(self._matches(n, g) for n in nums[1:])}
         phrases = exp.get("answer_contains") or ([gold] if gold else [])
         if not phrases:
             return NA

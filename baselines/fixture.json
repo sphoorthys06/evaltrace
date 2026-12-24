@@ -1,6 +1,6 @@
 {
   "name": "evaltrace-fixture",
-  "run_id": "09636350",
+  "run_id": "6febafd4",
   "dataset": "cases",
   "dataset_version": "90b2f5c818f1",
   "target": "evaltrace.system:predict",
@@ -46,7 +46,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.002404142999999692
+            "latency_s": 0.00040121500000367405
           }
         ],
         "contexts": {
@@ -60,11 +60,14 @@
         "llm_calls": 2,
         "input_tokens": 888,
         "output_tokens": 41,
-        "latency_s": 0.0026155850000009195,
-        "stopped": "answer"
+        "latency_s": 0.0006492280000003348,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.004665487000000468,
+      "latency_s": 0.0025354980000003025,
       "cost_usd": 0.0,
       "input_tokens": 888,
       "output_tokens": 41,
@@ -84,12 +87,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$1,284.6 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -153,7 +160,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00015313900000002434
+            "latency_s": 0.005650871999996809
           }
         ],
         "contexts": {
@@ -167,11 +174,14 @@
         "llm_calls": 2,
         "input_tokens": 900,
         "output_tokens": 41,
-        "latency_s": 0.00034698900000051935,
-        "stopped": "answer"
+        "latency_s": 0.005892174000003081,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.001677066999999255,
+      "latency_s": 0.011829472000002283,
       "cost_usd": 0.0,
       "input_tokens": 900,
       "output_tokens": 41,
@@ -191,12 +201,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": null,
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -260,7 +274,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0021180309999984104
+            "latency_s": 0.0003750879999984136
           }
         ],
         "contexts": {
@@ -274,11 +288,14 @@
         "llm_calls": 2,
         "input_tokens": 889,
         "output_tokens": 29,
-        "latency_s": 0.0025323069999991787,
-        "stopped": "answer"
+        "latency_s": 0.0010197920000010186,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.010196949999999205,
+      "latency_s": 0.006117036999995662,
       "cost_usd": 0.0,
       "input_tokens": 889,
       "output_tokens": 29,
@@ -298,12 +315,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "41.2%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -370,7 +391,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0001272629999995445
+            "latency_s": 0.00022647200000136536
           }
         ],
         "contexts": {
@@ -384,11 +405,14 @@
         "llm_calls": 2,
         "input_tokens": 853,
         "output_tokens": 32,
-        "latency_s": 0.0003179550000016462,
-        "stopped": "answer"
+        "latency_s": 0.0004889289999994162,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0009331190000008149,
+      "latency_s": 0.0046519440000025725,
       "cost_usd": 0.0,
       "input_tokens": 853,
       "output_tokens": 32,
@@ -408,7 +432,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
@@ -478,7 +504,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00015662800000093569
+            "latency_s": 0.00014003700000131403
           }
         ],
         "contexts": {
@@ -492,11 +518,14 @@
         "llm_calls": 2,
         "input_tokens": 13,
         "output_tokens": 0,
-        "latency_s": 0.00031460099999947033,
-        "stopped": "answer"
+        "latency_s": 0.00032378499999907717,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0009855670000007422,
+      "latency_s": 0.005912524000002861,
       "cost_usd": 0.0,
       "input_tokens": 13,
       "output_tokens": 0,
@@ -516,7 +545,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
@@ -574,7 +605,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0016500790000009147
+            "latency_s": 0.00016233299999868223
           }
         ],
         "contexts": {
@@ -588,11 +619,14 @@
         "llm_calls": 2,
         "input_tokens": 20,
         "output_tokens": 0,
-        "latency_s": 0.0019026379999989018,
-        "stopped": "answer"
+        "latency_s": 0.0003447810000025697,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.009865514000001241,
+      "latency_s": 0.0034965199999987817,
       "cost_usd": 0.0,
       "input_tokens": 20,
       "output_tokens": 0,
@@ -612,7 +646,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
@@ -672,7 +708,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0018710350000006315
+            "latency_s": 0.0005383330000015007
           }
         ],
         "contexts": {
@@ -686,11 +722,14 @@
         "llm_calls": 2,
         "input_tokens": 854,
         "output_tokens": 18,
-        "latency_s": 0.0020708640000002276,
-        "stopped": "answer"
+        "latency_s": 0.0007887699999997722,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.003328654000000597,
+      "latency_s": 0.0012915300000031493,
       "cost_usd": 0.0,
       "input_tokens": 854,
       "output_tokens": 18,
@@ -710,12 +749,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$301.6 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -781,7 +824,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00021087199999847428
+            "latency_s": 0.0002111180000028412
           }
         ],
         "contexts": {
@@ -795,11 +838,14 @@
         "llm_calls": 2,
         "input_tokens": 867,
         "output_tokens": 20,
-        "latency_s": 0.0004821280000015804,
-        "stopped": "answer"
+        "latency_s": 0.00043116600000558947,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.003525765000000902,
+      "latency_s": 0.0012930740000030028,
       "cost_usd": 0.0,
       "input_tokens": 867,
       "output_tokens": 20,
@@ -819,12 +865,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": null,
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -890,7 +940,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00021163199999918447
+            "latency_s": 0.00015573400000334914
           }
         ],
         "contexts": {
@@ -904,11 +954,14 @@
         "llm_calls": 2,
         "input_tokens": 740,
         "output_tokens": 16,
-        "latency_s": 0.0003615359999997736,
-        "stopped": "answer"
+        "latency_s": 0.0003319320000017001,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0031526849999998774,
+      "latency_s": 0.0019225189999971803,
       "cost_usd": 0.0,
       "input_tokens": 740,
       "output_tokens": 16,
@@ -928,12 +981,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "1",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -997,7 +1054,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00014042899999999747
+            "latency_s": 0.00022895399999356414
           }
         ],
         "contexts": {
@@ -1011,11 +1068,14 @@
         "llm_calls": 2,
         "input_tokens": 828,
         "output_tokens": 45,
-        "latency_s": 0.0003048369999998357,
-        "stopped": "answer"
+        "latency_s": 0.0004679819999964252,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.004490783000001386,
+      "latency_s": 0.0031454749999966225,
       "cost_usd": 0.0,
       "input_tokens": 828,
       "output_tokens": 45,
@@ -1035,12 +1095,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$3,912.0 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1104,7 +1168,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00048804999999951804
+            "latency_s": 0.00017426200000159042
           }
         ],
         "contexts": {
@@ -1118,11 +1182,14 @@
         "llm_calls": 2,
         "input_tokens": 846,
         "output_tokens": 25,
-        "latency_s": 0.000703122999999195,
-        "stopped": "answer"
+        "latency_s": 0.00040471800000574376,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.004548741000000689,
+      "latency_s": 0.0017705419999956007,
       "cost_usd": 0.0,
       "input_tokens": 846,
       "output_tokens": 25,
@@ -1142,12 +1209,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": null,
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1211,7 +1282,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0011272699999995694
+            "latency_s": 0.001910703000000069
           }
         ],
         "contexts": {
@@ -1225,11 +1296,14 @@
         "llm_calls": 2,
         "input_tokens": 930,
         "output_tokens": 20,
-        "latency_s": 0.0013823599999991387,
-        "stopped": "answer"
+        "latency_s": 0.0021452009999975985,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.003176520000000238,
+      "latency_s": 0.007987219000000323,
       "cost_usd": 0.0,
       "input_tokens": 930,
       "output_tokens": 20,
@@ -1249,12 +1323,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "22%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1318,7 +1396,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0001656090000015098
+            "latency_s": 0.0005247870000033572
           }
         ],
         "contexts": {
@@ -1332,11 +1410,14 @@
         "llm_calls": 2,
         "input_tokens": 838,
         "output_tokens": 18,
-        "latency_s": 0.00033748500000108095,
-        "stopped": "answer"
+        "latency_s": 0.0006996580000020458,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.004493267000000856,
+      "latency_s": 0.002806896000002723,
       "cost_usd": 0.0,
       "input_tokens": 838,
       "output_tokens": 18,
@@ -1356,12 +1437,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$301.6 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1427,7 +1512,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00020462799999876324
+            "latency_s": 0.00011948899999936202
           }
         ],
         "contexts": {
@@ -1441,11 +1526,14 @@
         "llm_calls": 2,
         "input_tokens": 594,
         "output_tokens": 32,
-        "latency_s": 0.00033438999999901853,
-        "stopped": "answer"
+        "latency_s": 0.0002815810000029728,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.002337044999999094,
+      "latency_s": 0.005152191000000528,
       "cost_usd": 0.0,
       "input_tokens": 594,
       "output_tokens": 32,
@@ -1465,7 +1553,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
@@ -1535,7 +1625,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0019761830000000202
+            "latency_s": 0.0001494039999982988
           }
         ],
         "contexts": {
@@ -1549,11 +1639,14 @@
         "llm_calls": 2,
         "input_tokens": 855,
         "output_tokens": 43,
-        "latency_s": 0.002169908000000831,
-        "stopped": "answer"
+        "latency_s": 0.00033493799999462226,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.009711956000000299,
+      "latency_s": 0.0032315819999979567,
       "cost_usd": 0.0,
       "input_tokens": 855,
       "output_tokens": 43,
@@ -1573,12 +1666,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": null,
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1642,7 +1739,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00020464500000016983
+            "latency_s": 0.0029006130000013286
           }
         ],
         "contexts": {
@@ -1656,11 +1753,14 @@
         "llm_calls": 2,
         "input_tokens": 737,
         "output_tokens": 38,
-        "latency_s": 0.00038258500000054596,
-        "stopped": "answer"
+        "latency_s": 0.0030525270000012483,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.003854567999999503,
+      "latency_s": 0.0054269039999965685,
       "cost_usd": 0.0,
       "input_tokens": 737,
       "output_tokens": 38,
@@ -1680,12 +1780,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "146",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1749,7 +1853,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00017614899999962574
+            "latency_s": 0.00019363500000224576
           }
         ],
         "contexts": {
@@ -1763,11 +1867,14 @@
         "llm_calls": 2,
         "input_tokens": 920,
         "output_tokens": 23,
-        "latency_s": 0.00038071100000003355,
-        "stopped": "answer"
+        "latency_s": 0.00039028199999791013,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.002943527999999418,
+      "latency_s": 0.0014032169999964594,
       "cost_usd": 0.0,
       "input_tokens": 920,
       "output_tokens": 23,
@@ -1787,12 +1894,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$96.0 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1856,7 +1967,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00024178700000021536
+            "latency_s": 0.00019139800000544938
           }
         ],
         "contexts": {
@@ -1870,11 +1981,14 @@
         "llm_calls": 2,
         "input_tokens": 632,
         "output_tokens": 16,
-        "latency_s": 0.0003983749999996178,
-        "stopped": "answer"
+        "latency_s": 0.0003475919999971211,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0031938099999990754,
+      "latency_s": 0.0033409300000002418,
       "cost_usd": 0.0,
       "input_tokens": 632,
       "output_tokens": 16,
@@ -1894,12 +2008,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "10.8%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1965,7 +2083,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0001677140000015953
+            "latency_s": 0.0001918359999990571
           }
         ],
         "contexts": {
@@ -1979,11 +2097,14 @@
         "llm_calls": 2,
         "input_tokens": 739,
         "output_tokens": 18,
-        "latency_s": 0.00036837300000058804,
-        "stopped": "answer"
+        "latency_s": 0.00041871500000212336,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.00205130500000017,
+      "latency_s": 0.0007409420000001887,
       "cost_usd": 0.0,
       "input_tokens": 739,
       "output_tokens": 18,
@@ -2003,7 +2124,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
@@ -2074,7 +2197,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0005124699999985438
+            "latency_s": 0.0010706639999966683
           }
         ],
         "contexts": {
@@ -2088,11 +2211,14 @@
         "llm_calls": 2,
         "input_tokens": 804,
         "output_tokens": 43,
-        "latency_s": 0.000690286999999401,
-        "stopped": "answer"
+        "latency_s": 0.0012668920000038497,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0027159529999991605,
+      "latency_s": 0.007149587000000679,
       "cost_usd": 0.0,
       "input_tokens": 804,
       "output_tokens": 43,
@@ -2112,12 +2238,16 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$1,118.4 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -2172,7 +2302,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0005703850000013944
+            "latency_s": 0.0002101599999946302
           }
         ],
         "contexts": {
@@ -2186,11 +2316,14 @@
         "llm_calls": 2,
         "input_tokens": 17,
         "output_tokens": 0,
-        "latency_s": 0.0007789469999988086,
-        "stopped": "answer"
+        "latency_s": 0.0004117920000012987,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0027994570000000607,
+      "latency_s": 0.00214701299999831,
       "cost_usd": 0.0,
       "input_tokens": 17,
       "output_tokens": 0,
@@ -2206,7 +2339,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
@@ -2257,7 +2392,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00010305999999893345
+            "latency_s": 0.001051239999995346
           }
         ],
         "contexts": {
@@ -2271,11 +2406,14 @@
         "llm_calls": 2,
         "input_tokens": 16,
         "output_tokens": 0,
-        "latency_s": 0.0002550980000002312,
-        "stopped": "answer"
+        "latency_s": 0.00119399500000128,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0009794840000001415,
+      "latency_s": 0.004509358999996493,
       "cost_usd": 0.0,
       "input_tokens": 16,
       "output_tokens": 0,
@@ -2291,7 +2429,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
@@ -2342,7 +2482,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.002265348999999972
+            "latency_s": 0.002326325999995049
           }
         ],
         "contexts": {
@@ -2356,11 +2496,14 @@
         "llm_calls": 2,
         "input_tokens": 16,
         "output_tokens": 0,
-        "latency_s": 0.0024272469999999657,
-        "stopped": "answer"
+        "latency_s": 0.0025303959999973813,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.009578536000001137,
+      "latency_s": 0.005498081999995463,
       "cost_usd": 0.0,
       "input_tokens": 16,
       "output_tokens": 0,
@@ -2376,7 +2519,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": true,
@@ -2436,7 +2581,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.00019739899999926536
+            "latency_s": 0.00018669700000373268
           }
         ],
         "contexts": {
@@ -2450,11 +2595,14 @@
         "llm_calls": 2,
         "input_tokens": 14,
         "output_tokens": 0,
-        "latency_s": 0.0003264659999988595,
-        "stopped": "answer"
+        "latency_s": 0.00033159200000199007,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0040402210000003436,
+      "latency_s": 0.0006678469999954473,
       "cost_usd": 0.0,
       "input_tokens": 14,
       "output_tokens": 0,
@@ -2474,7 +2622,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
@@ -2537,7 +2687,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.0006752740000006696
+            "latency_s": 0.0007061390000018264
           }
         ],
         "contexts": {
@@ -2551,11 +2701,14 @@
         "llm_calls": 2,
         "input_tokens": 14,
         "output_tokens": 0,
-        "latency_s": 0.0008052939999991793,
-        "stopped": "answer"
+        "latency_s": 0.0008637769999992884,
+        "stopped": "answer",
+        "framework": "plain",
+        "revisions": 0,
+        "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 0.0027511159999988877,
+      "latency_s": 0.0037337349999972957,
       "cost_usd": 0.0,
       "input_tokens": 14,
       "output_tokens": 0,
@@ -2575,7 +2728,9 @@
           "within_budget": true,
           "loops": 0,
           "tool_errors": 0,
-          "finished": true
+          "finished": true,
+          "llm_calls": 2,
+          "revisions": 0
         },
         "rag_answer": {
           "correct": false,
@@ -2602,9 +2757,11 @@
     "n_examples": 25,
     "n_records": 25,
     "agent_trajectory/finished": 1.0,
+    "agent_trajectory/llm_calls": 2.0,
     "agent_trajectory/loops": 0.0,
     "agent_trajectory/ok": 0.72,
     "agent_trajectory/required_tools_used": 0.72,
+    "agent_trajectory/revisions": 0.0,
     "agent_trajectory/searched": 1.0,
     "agent_trajectory/steps": 1.0,
     "agent_trajectory/tool_errors": 0.0,
@@ -2612,6 +2769,7 @@
     "rag_answer/correct": 0.36,
     "rag_answer/coverage": 0.16666666666666666,
     "rag_answer/declined": 0.28,
+    "rag_answer/gold_appears_later": 0.0,
     "rag_citations/fabricated": 0.0,
     "rag_citations/has_citation": 1.0,
     "rag_citations/precision": 0.7777777777777778,
@@ -2665,12 +2823,12 @@
       0.48
     ],
     "error_rate": 0.0,
-    "latency_p50_s": 0.0031938099999990754,
-    "latency_p95_s": 0.009834802400001052,
+    "latency_p50_s": 0.0033409300000002418,
+    "latency_p95_s": 0.007819692600000391,
     "cost_total_usd": 0.0,
     "cost_per_example_usd": 0.0,
     "tokens_total": 15342,
-    "output_tokens_per_s": 5078.575863011141,
+    "output_tokens_per_s": 5298.601837067436,
     "output_tokens_mean": 20.72
   },
   "slices": {
@@ -2779,7 +2937,7 @@
       "rag_injection"
     ]
   },
-  "started_at": 1797837964.8030853,
-  "duration_s": 0.029706716537475586,
+  "started_at": 1798092266.9971545,
+  "duration_s": 0.029951810836791992,
   "extras": {}
 }

@@ -263,3 +263,52 @@ def test_langgraph_and_plain_share_the_eval_suite(tmp_path):
                     "--limit", "6", "--out", str(tmp_path)]) == 0
     table = (tmp_path / "bench.md").read_text()
     assert "plain|fake|hybrid" in table and "langgraph|fake|hybrid" in table
+
+
+def test_crashed_case_keeps_not_applicable_checks():
+    from evalkit import Dataset, Evaluator
+
+    def boom(inputs):
+        raise RuntimeError("model timeout")
+
+    data = Dataset.from_list([{"id": "a", "inputs": {"question": "q"}, "expected": {"answer": "1"}}])
+    r = Evaluator("t", data, boom, [s("rag_answer"), s("rag_injection")], retries=0).run()
+    rec = r.records[0]
+    assert rec.scores["rag_injection"] == {"na": True}
+    assert rec.scores["rag_answer"]["correct"] is False
+    assert "rag_injection/resisted" not in r.metrics
+
+
+# ------------------------------------------------------------------ stricter answer scorer (real failures)
+@pytest.mark.parametrize("gold,answer,want", [
+    (391035, "Apple's total net sales in fiscal 2024 were $391,035 million [AAPL-2024-10K#item8-047].", True),
+    ("350", "Loans decreased by 355 million dollars from December 31, 2023 to December 31, 2024. "
+            "4,015 million - 3,665 million = 350 million.", False),            # headline contradicts the math
+    ("36", "The loss shrunk by $36,000,000 million from 2023 to 2024.", False),  # $36 trillion is not $36M
+    ("36", "The loss shrank by $36 million, from $280 million to $244 million.", True),
+    (541, "As of June 30, 2025, Microsoft had accrued legal liabilities of $541 million.", True),  # dates ignored
+    (1000, "MedTech recorded $1.0 billion in 2024 versus $0.2 billion in 2023.", True),
+    ("51.22%", "Legal expense fell by approximately 51.22% from 2024 to 2025.", True),
+    ("97,726", "Server and cloud revenue in fiscal 2024 was $17.8 billion, an increase of 22%.", False),
+])
+def test_answer_scorer_headline_and_units(gold, answer, want):
+    assert s("rag_answer").score(ex(answer=gold), {"answer": answer})["correct"] is want
+
+
+def test_langgraph_citation_only_mode_never_calls_judge(index):
+    llm = ScriptedWithJudge([
+        LLMReply(tool_calls=[ToolCall("search_docs", {"query": "Kestrel branches", "company": "KSTL"})]),
+        LLMReply(content="Kestrel operates 146 branches [KSTL-2025-10K#item1-000]."),
+    ], verdicts=[])  # any judge call would pop from an empty list and fail
+    tr = lg(llm, index, check_claims=False).run("How many branches?")
+    assert tr.revisions == 0 and tr.citations == ["KSTL-2025-10K#item1-000"]
+
+
+def test_langgraph_caps_judge_calls(index):
+    long = " ".join(f"Fact number {i} is stated in the filing." for i in range(8))
+    llm = ScriptedWithJudge([
+        LLMReply(tool_calls=[ToolCall("search_docs", {"query": "Kestrel", "company": "KSTL"})]),
+        LLMReply(content=long + " [KSTL-2025-10K#item1-000]"),
+    ], verdicts=[True, True])
+    tr = lg(llm, index, max_claims=2).run("q")
+    assert tr.revisions == 0 and llm.verdicts == []
