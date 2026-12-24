@@ -363,3 +363,21 @@ def test_prompt_v3_has_only_the_rules_that_helped():
     v3 = PROMPTS["v3"]
     assert "calculator call" in v3 and "exact figures" in v3
     assert "separately for each" not in v3 and "Keep units straight" not in v3
+
+
+def test_evalkit_diff_lists_flips(tmp_path, capsys):
+    from evalkit import Dataset, Evaluator
+    from evalkit.cli import main as evalkit_main
+    data = Dataset.from_list([{"id": "a", "inputs": {"x": 1}, "expected": "1", "tags": ["t"]},
+                              {"id": "b", "inputs": {"x": 2}, "expected": "2", "tags": ["t"]}])
+    good = Evaluator("t", data, lambda i: str(i["x"]), [build_scorer("exact_match")]).run()
+    bad = Evaluator("t", data, lambda i: "1", [build_scorer("exact_match")]).run()
+    pa, pb = good.save(tmp_path / "a.json"), bad.save(tmp_path / "b.json")
+    assert evalkit_main(["diff", str(pa), str(pb)]) == 0
+    out = capsys.readouterr().out
+    assert "flipped: 1  (fail->pass 0, pass->fail 1)" in out and "b: A PASS -> B fail" in out
+
+
+def test_placebo_prompt_differs_only_by_noop():
+    from evaltrace.agent.agent import PROMPTS
+    assert PROMPTS["placebo"].startswith(PROMPTS["v1"]) and PROMPTS["placebo"].endswith("Answer in English.")

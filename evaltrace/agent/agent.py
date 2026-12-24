@@ -47,7 +47,12 @@ Extra rules (v3: only the v2 rules that helped in the ablation):
    from a calculator call. Never write a computed number you did not get from the calculator.
 8. Prefer exact figures from tables over rounded figures in the text (e.g. 1,436 over "$1.4 billion")."""
 
-PROMPTS = {"v1": SYSTEM_PROMPT, "v2": SYSTEM_PROMPT_V2, "v3": SYSTEM_PROMPT_V3}
+# Placebo control: a change with no meaning. The cases it flips measure how much any prompt
+# edit perturbs the agent (different search wording -> different passages), i.e. the noise floor.
+SYSTEM_PROMPT_PLACEBO = SYSTEM_PROMPT + "\nAnswer in English."
+
+PROMPTS = {"v1": SYSTEM_PROMPT, "v2": SYSTEM_PROMPT_V2, "v3": SYSTEM_PROMPT_V3,
+           "placebo": SYSTEM_PROMPT_PLACEBO}
 
 TOOLS = [
     {"type": "function", "function": {

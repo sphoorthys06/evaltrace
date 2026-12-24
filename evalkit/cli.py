@@ -4,6 +4,7 @@
   evalkit compare BASELINE.json CANDIDATE.json [--max-drop 0.02]
   evalkit report RESULT.json
   evalkit rescore OLD_RESULT.json CONFIG [--keep rag_faithfulness]
+  evalkit diff A.json B.json
   evalkit kappa LABELS.csv
   evalkit scorers
 
@@ -112,6 +113,38 @@ def cmd_rescore(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_diff(a: argparse.Namespace) -> int:
+    """Per-tag pass counts side by side, then every case that flipped and what failed."""
+    from collections import defaultdict
+    A, B = EvalResult.load(a.a), EvalResult.load(a.b)
+    ra = {r.example_id: r for r in A.records}
+    rb = {r.example_id: r for r in B.records}
+    shared = [i for i in ra if i in rb]
+    tags = defaultdict(lambda: [0, 0, 0])
+    for i in shared:
+        for t in ra[i].tags:
+            tags[t][0] += 1
+            tags[t][1] += ra[i].passed
+            tags[t][2] += rb[i].passed
+    print(f"A = {A.name} ({A.run_id})   B = {B.name} ({B.run_id})   shared cases: {len(shared)}\n")
+    print(f"{'tag':18} {'n':>3} {'A':>4} {'B':>4}")
+    for t, (n, pa, pb) in sorted(tags.items()):
+        print(f"{t:18} {n:>3} {pa:>4} {pb:>4}{'  <' if pb < pa else ('  >' if pb > pa else '')}")
+    prim = {p.split("/")[0]: p.split("/")[1] for p in B.primaries}
+    flips = [i for i in shared if ra[i].passed != rb[i].passed]
+    up = sum(rb[i].passed for i in flips)
+    print(f"\nflipped: {len(flips)}  (fail->pass {up}, pass->fail {len(flips) - up})")
+    for i in flips:
+        failed = [s for s, d in rb[i].scores.items() if s in prim and not d.get("na") and d.get(prim[s]) is False]
+        fa = [s for s, d in ra[i].scores.items() if s in prim and not d.get("na") and d.get(prim[s]) is False]
+        out_a = ra[i].output.get("answer", "") if isinstance(ra[i].output, dict) else str(ra[i].output or ra[i].error)
+        out_b = rb[i].output.get("answer", "") if isinstance(rb[i].output, dict) else str(rb[i].output or rb[i].error)
+        print(f"\n{i}: A {'PASS' if ra[i].passed else 'fail ' + str(fa)} -> B {'PASS' if rb[i].passed else 'fail ' + str(failed)}")
+        print(f"  A: {out_a[:a.width]}")
+        print(f"  B: {out_b[:a.width]}")
+    return 0
+
+
 def cmd_kappa(a: argparse.Namespace) -> int:
     from .agreement import agreement_report
     r = agreement_report(a.labels_csv, a.human, a.judge)
@@ -147,6 +180,11 @@ def main(argv: list[str] | None = None) -> int:
     rs.add_argument("--keep", nargs="*", help="scorer names whose old scores to reuse, e.g. rag_faithfulness")
     rs.add_argument("--set", action="append")
     rs.set_defaults(fn=cmd_rescore)
+    d = sub.add_parser("diff", help="per-tag results and flipped cases between two runs")
+    d.add_argument("a")
+    d.add_argument("b")
+    d.add_argument("--width", type=int, default=160)
+    d.set_defaults(fn=cmd_diff)
     k = sub.add_parser("kappa", help="agreement between human labels and the LLM judge")
     k.add_argument("labels_csv")
     k.add_argument("--human", default="human")

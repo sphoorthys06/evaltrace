@@ -62,7 +62,17 @@ v2 added five rules, each aimed at a failure seen in run 5: use the calculator f
 - **Noise, not the prompt:** 3 cases gave the same answer but cited a neighboring chunk, and the same-model judge marked them unfaithful.
 - **A parser bug in the system:** answers that cite two passages in one bracket, `[A, B]`, were read as having no citations. Fixed in the agent, and the eval pack now reads citations from the answer text itself.
 
-Takeaway: more instructions are not free for a 7B model. Two of the five rules helped, and the rest added hesitation. Next: v3 = v1 plus only the calculator and exact-figure rules.
+Takeaway: more instructions are not free for a 7B model. Two of the five rules helped, and the rest added hesitation.
+
+### Prompt v3 and the corrected comparison (all re-scored with the citation parser fix)
+
+| Prompt | Correct answers | All checks passed | Valid citations | vs v1 |
+|---|---|---|---|---|
+| v1 (original) | 85.0% | 67.5% | 97.1% | — |
+| v2 (+5 rules) | 77.5% | 55.0% | 90.6% | −3 answers (p = 0.32) |
+| v3 (+ calculator and exact-figure rules only) | 82.5% | 57.5% | 97.1% | −1 answer (p = 0.82) |
+
+No prompt variant beat v1, so v1 stays the default. Each variant flipped about a dozen cases *in both directions*, including cases unrelated to the added rules. Hypothesis: any prompt edit changes the model's search wording, which changes the retrieved passages and flips cases at random. Next: a placebo run (v1 plus "Answer in English.") to measure that noise floor.
 
 ## Run 5: 40 cases, no reranker (2026-12-24)
 
