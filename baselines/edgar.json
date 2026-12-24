@@ -1,6 +1,6 @@
 {
   "name": "evaltrace-edgar",
-  "run_id": "716483cc",
+  "run_id": "ea1566f4",
   "dataset": "cases",
   "dataset_version": "24da861acf0c",
   "target": "evaltrace.system:predict",
@@ -34,9 +34,9 @@
           {
             "tool": "search_docs",
             "args": {
+              "year": 2024,
               "query": "two largest vendors share of non-trade receivables",
-              "company": "AAPL",
-              "year": 2024
+              "company": "AAPL"
             },
             "result_ids": [
               "AAPL-2024-10K#item8-024",
@@ -47,7 +47,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.5107503749895841
+            "latency_s": 0.29312000004574656
           }
         ],
         "contexts": {
@@ -61,14 +61,14 @@
         "llm_calls": 2,
         "input_tokens": 3173,
         "output_tokens": 100,
-        "latency_s": 34.1901629579952,
+        "latency_s": 41.83430279104505,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 34.19548954197671,
+      "latency_s": 41.84022091701627,
       "cost_usd": 0.0,
       "input_tokens": 3173,
       "output_tokens": 100,
@@ -95,7 +95,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "67%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -147,8 +149,8 @@
           {
             "tool": "search_docs",
             "args": {
-              "company": "JNJ",
-              "query": "acquisition and integration related costs MedTech 2024"
+              "query": "acquisition and integration related costs MedTech 2024",
+              "company": "JNJ"
             },
             "result_ids": [
               "JNJ-2025-10K#item8-125",
@@ -159,7 +161,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.584729874972254
+            "latency_s": 0.2590042920783162
           }
         ],
         "contexts": {
@@ -173,14 +175,14 @@
         "llm_calls": 2,
         "input_tokens": 2982,
         "output_tokens": 85,
-        "latency_s": 37.71274216694292,
+        "latency_s": 22.173294125008397,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 37.80937741708476,
+      "latency_s": 22.17805829097051,
       "cost_usd": 0.0,
       "input_tokens": 2982,
       "output_tokens": 85,
@@ -207,7 +209,9 @@
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$0.2 billion",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -273,7 +277,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.5527992499992251
+            "latency_s": 0.26714091608300805
           }
         ],
         "contexts": {
@@ -287,14 +291,14 @@
         "llm_calls": 2,
         "input_tokens": 2471,
         "output_tokens": 95,
-        "latency_s": 19.688601625035517,
+        "latency_s": 31.93328554101754,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 19.69585154100787,
+      "latency_s": 31.93780291697476,
       "cost_usd": 0.0,
       "input_tokens": 2471,
       "output_tokens": 95,
@@ -386,7 +390,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.7253268749918789
+            "latency_s": 1.1683959590736777
           }
         ],
         "contexts": {
@@ -400,14 +404,14 @@
         "llm_calls": 2,
         "input_tokens": 2730,
         "output_tokens": 79,
-        "latency_s": 28.790702124941163,
+        "latency_s": 43.18012391705997,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 28.797463249997236,
+      "latency_s": 43.19364041695371,
       "cost_usd": 0.0,
       "input_tokens": 2730,
       "output_tokens": 79,
@@ -434,7 +438,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "24",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -498,7 +504,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.30138483399059623
+            "latency_s": 0.4538220420945436
           }
         ],
         "contexts": {
@@ -512,14 +518,14 @@
         "llm_calls": 2,
         "input_tokens": 3336,
         "output_tokens": 75,
-        "latency_s": 25.250707000028342,
+        "latency_s": 41.466370332986116,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 25.254609792027622,
+      "latency_s": 41.47233520797454,
       "cost_usd": 0.0,
       "input_tokens": 3336,
       "output_tokens": 75,
@@ -546,7 +552,9 @@
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$14.86 billion",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -610,7 +618,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.7012197079602629
+            "latency_s": 1.591025665984489
           }
         ],
         "contexts": {
@@ -624,14 +632,14 @@
         "llm_calls": 2,
         "input_tokens": 3342,
         "output_tokens": 75,
-        "latency_s": 40.0576708749868,
+        "latency_s": 52.82193933299277,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 40.08910254098009,
+      "latency_s": 52.840849666972645,
       "cost_usd": 0.0,
       "input_tokens": 3342,
       "output_tokens": 75,
@@ -658,7 +666,9 @@
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "16.9%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -722,7 +732,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.5194837499875575
+            "latency_s": 1.1139207500964403
           }
         ],
         "contexts": {
@@ -736,14 +746,14 @@
         "llm_calls": 2,
         "input_tokens": 2911,
         "output_tokens": 80,
-        "latency_s": 29.8546680000145,
+        "latency_s": 42.68843224993907,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 29.856642749975435,
+      "latency_s": 42.792629583971575,
       "cost_usd": 0.0,
       "input_tokens": 2911,
       "output_tokens": 80,
@@ -770,7 +780,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$7.0 billion",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -835,7 +847,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.5394550419878215
+            "latency_s": 0.551549999974668
           }
         ],
         "contexts": {
@@ -849,14 +861,14 @@
         "llm_calls": 2,
         "input_tokens": 2752,
         "output_tokens": 100,
-        "latency_s": 34.868292000028305,
+        "latency_s": 41.09462516696658,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 34.90088112500962,
+      "latency_s": 41.10361350001767,
       "cost_usd": 0.0,
       "input_tokens": 2752,
       "output_tokens": 100,
@@ -883,7 +895,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$1.7 billion",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -949,7 +963,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.48358991590794176
+            "latency_s": 0.46019124996382743
           }
         ],
         "contexts": {
@@ -963,14 +977,14 @@
         "llm_calls": 2,
         "input_tokens": 3446,
         "output_tokens": 89,
-        "latency_s": 26.683358791982755,
+        "latency_s": 44.02954229200259,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 26.69052383408416,
+      "latency_s": 44.03426350001246,
       "cost_usd": 0.0,
       "input_tokens": 3446,
       "output_tokens": 89,
@@ -997,7 +1011,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "15.7%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1062,7 +1078,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 1.1887325410498306
+            "latency_s": 0.9062084580073133
           },
           {
             "tool": "calculator",
@@ -1072,7 +1088,7 @@
             "result_ids": [],
             "result": 36000000.0,
             "error": null,
-            "latency_s": 0.006890084012411535
+            "latency_s": 0.0019131669541820884
           }
         ],
         "contexts": {
@@ -1086,14 +1102,14 @@
         "llm_calls": 3,
         "input_tokens": 4881,
         "output_tokens": 136,
-        "latency_s": 29.750983042060398,
+        "latency_s": 23.495543709024787,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 29.772008916013874,
+      "latency_s": 29.012907124939375,
       "cost_usd": 0.0,
       "input_tokens": 4881,
       "output_tokens": 136,
@@ -1118,9 +1134,11 @@
           "revisions": 0
         },
         "rag_answer": {
-          "correct": true,
+          "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$36,000,000 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1141,7 +1159,7 @@
           "na": true
         }
       },
-      "passed": true
+      "passed": false
     },
     {
       "example_id": "jpm24-htm-yield",
@@ -1186,7 +1204,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.27006637502927333
+            "latency_s": 0.560817625024356
           }
         ],
         "contexts": {
@@ -1200,14 +1218,14 @@
         "llm_calls": 2,
         "input_tokens": 3496,
         "output_tokens": 99,
-        "latency_s": 40.38176045799628,
+        "latency_s": 54.257032583002,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 40.386944749974646,
+      "latency_s": 54.267563791014254,
       "cost_usd": 0.0,
       "input_tokens": 3496,
       "output_tokens": 99,
@@ -1234,7 +1252,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "2.64%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1286,9 +1306,9 @@
           {
             "tool": "search_docs",
             "args": {
+              "year": 2024,
               "query": "residential real estate nonaccrual loans",
-              "company": "JPM",
-              "year": 2024
+              "company": "JPM"
             },
             "result_ids": [
               "JPM-2024-10K#item15-645",
@@ -1299,7 +1319,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.723293959046714
+            "latency_s": 1.4794865000294521
           }
         ],
         "contexts": {
@@ -1313,14 +1333,14 @@
         "llm_calls": 2,
         "input_tokens": 3071,
         "output_tokens": 147,
-        "latency_s": 37.469499958097,
+        "latency_s": 56.103203500038944,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 37.48084341699723,
+      "latency_s": 56.128548542037606,
       "cost_usd": 0.0,
       "input_tokens": 3071,
       "output_tokens": 147,
@@ -1345,9 +1365,11 @@
           "revisions": 0
         },
         "rag_answer": {
-          "correct": true,
+          "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "355 million",
+          "gold_appears_later": true
         },
         "rag_citations": {
           "valid": true,
@@ -1400,9 +1422,9 @@
           {
             "tool": "search_docs",
             "args": {
+              "query": "Stress Capital Buffer requirement",
               "company": "JPM",
-              "year": 2024,
-              "query": "Stress Capital Buffer requirement"
+              "year": 2024
             },
             "result_ids": [
               "JPM-2024-10K#item15-148",
@@ -1413,7 +1435,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 1.2043959579896182
+            "latency_s": 3.788283459027298
           }
         ],
         "contexts": {
@@ -1427,14 +1449,14 @@
         "llm_calls": 2,
         "input_tokens": 2764,
         "output_tokens": 88,
-        "latency_s": 22.19447637500707,
+        "latency_s": 50.64827258407604,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 28.98207704210654,
+      "latency_s": 50.6907631669892,
       "cost_usd": 0.0,
       "input_tokens": 2764,
       "output_tokens": 88,
@@ -1461,7 +1483,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "3.3%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1527,7 +1551,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.7561535410350189
+            "latency_s": 0.2931370419682935
           }
         ],
         "contexts": {
@@ -1541,14 +1565,14 @@
         "llm_calls": 2,
         "input_tokens": 3650,
         "output_tokens": 85,
-        "latency_s": 44.420920959091745,
+        "latency_s": 44.16935454099439,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 44.428645625011995,
+      "latency_s": 44.17615008295979,
       "cost_usd": 0.0,
       "input_tokens": 3650,
       "output_tokens": 85,
@@ -1575,7 +1599,9 @@
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "646,820 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1640,7 +1666,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.613970624981448
+            "latency_s": 0.39987816696520895
           }
         ],
         "contexts": {
@@ -1654,14 +1680,14 @@
         "llm_calls": 2,
         "input_tokens": 2757,
         "output_tokens": 84,
-        "latency_s": 31.577192207914777,
+        "latency_s": 38.96883433300536,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 31.584069000091404,
+      "latency_s": 38.97147629200481,
       "cost_usd": 0.0,
       "input_tokens": 2757,
       "output_tokens": 84,
@@ -1688,7 +1714,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$14,844 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1755,7 +1783,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.46835762495175004
+            "latency_s": 0.8150349579518661
           }
         ],
         "contexts": {
@@ -1769,14 +1797,14 @@
         "llm_calls": 2,
         "input_tokens": 2897,
         "output_tokens": 114,
-        "latency_s": 33.86043062491808,
+        "latency_s": 41.59935870801564,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 33.86737608304247,
+      "latency_s": 41.609456666978076,
       "cost_usd": 0.0,
       "input_tokens": 2897,
       "output_tokens": 114,
@@ -1868,7 +1896,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.924670375068672
+            "latency_s": 0.2119909580796957
           }
         ],
         "contexts": {
@@ -1882,14 +1910,14 @@
         "llm_calls": 2,
         "input_tokens": 2834,
         "output_tokens": 74,
-        "latency_s": 34.48246912506875,
+        "latency_s": 22.2505114589585,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 34.496565749985166,
+      "latency_s": 22.25293816602789,
       "cost_usd": 0.0,
       "input_tokens": 2834,
       "output_tokens": 74,
@@ -1916,7 +1944,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$361 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -1980,7 +2010,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.7792177089722827
+            "latency_s": 1.710397541988641
           },
           {
             "tool": "calculator",
@@ -1990,7 +2020,7 @@
             "result_ids": [],
             "result": 51.21621621621622,
             "error": null,
-            "latency_s": 0.012376041966490448
+            "latency_s": 0.004436291987076402
           }
         ],
         "contexts": {
@@ -2004,14 +2034,14 @@
         "llm_calls": 3,
         "input_tokens": 5565,
         "output_tokens": 126,
-        "latency_s": 25.59422354202252,
+        "latency_s": 47.1272742919391,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 25.60290141601581,
+      "latency_s": 47.144892624928616,
       "cost_usd": 0.0,
       "input_tokens": 5565,
       "output_tokens": 126,
@@ -2036,9 +2066,11 @@
           "revisions": 0
         },
         "rag_answer": {
-          "correct": false,
+          "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "51.22%",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -2059,7 +2091,7 @@
           "na": true
         }
       },
-      "passed": false
+      "passed": true
     },
     {
       "example_id": "jpm25-re-exposure",
@@ -2090,8 +2122,8 @@
           {
             "tool": "search_docs",
             "args": {
-              "query": "real estate credit exposure JPMorgan 2025",
-              "company": "JPM"
+              "company": "JPM",
+              "query": "real estate credit exposure JPMorgan 2025"
             },
             "result_ids": [
               "JPM-2025-10K#item15-244",
@@ -2102,7 +2134,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.5901249160524458
+            "latency_s": 0.33022825000807643
           }
         ],
         "contexts": {
@@ -2116,14 +2148,14 @@
         "llm_calls": 2,
         "input_tokens": 3354,
         "output_tokens": 89,
-        "latency_s": 43.20669091702439,
+        "latency_s": 44.25371958303731,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 43.221856917021796,
+      "latency_s": 44.25836716708727,
       "cost_usd": 0.0,
       "input_tokens": 3354,
       "output_tokens": 89,
@@ -2150,7 +2182,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$224.9 billion",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -2202,9 +2236,9 @@
           {
             "tool": "search_docs",
             "args": {
-              "query": "accumulated goodwill impairment",
               "company": "MSFT",
-              "year": 2024
+              "year": 2024,
+              "query": "accumulated goodwill impairment"
             },
             "result_ids": [
               "MSFT-2024-10K#item8-055",
@@ -2215,7 +2249,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.8200757080921903
+            "latency_s": 0.48265854094643146
           }
         ],
         "contexts": {
@@ -2229,14 +2263,14 @@
         "llm_calls": 2,
         "input_tokens": 2601,
         "output_tokens": 84,
-        "latency_s": 36.73585687496234,
+        "latency_s": 33.24764800001867,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 36.82262233295478,
+      "latency_s": 33.256953667034395,
       "cost_usd": 0.0,
       "input_tokens": 2601,
       "output_tokens": 84,
@@ -2263,7 +2297,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$11.3 billion",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -2329,7 +2365,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.36735879199113697
+            "latency_s": 0.2426850839983672
           }
         ],
         "contexts": {
@@ -2343,14 +2379,14 @@
         "llm_calls": 2,
         "input_tokens": 2600,
         "output_tokens": 96,
-        "latency_s": 28.884567249915563,
+        "latency_s": 35.85409208398778,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 28.896101707941853,
+      "latency_s": 35.86270599998534,
       "cost_usd": 0.0,
       "input_tokens": 2600,
       "output_tokens": 96,
@@ -2377,7 +2413,9 @@
         "rag_answer": {
           "correct": false,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$17.8 billion",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -2430,9 +2468,9 @@
           {
             "tool": "search_docs",
             "args": {
+              "year": 2024,
               "query": "beginning unrecognized tax benefits",
-              "company": "MSFT",
-              "year": 2024
+              "company": "MSFT"
             },
             "result_ids": [
               "MSFT-2024-10K#item8-069",
@@ -2443,7 +2481,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 1.1705262080067769
+            "latency_s": 1.1467858750838786
           }
         ],
         "contexts": {
@@ -2457,14 +2495,14 @@
         "llm_calls": 2,
         "input_tokens": 2966,
         "output_tokens": 84,
-        "latency_s": 36.19706891698297,
+        "latency_s": 41.761394958011806,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 36.21712008409668,
+      "latency_s": 41.800795916002244,
       "cost_usd": 0.0,
       "input_tokens": 2966,
       "output_tokens": 84,
@@ -2491,7 +2529,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$17,120 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -2555,7 +2595,7 @@
             ],
             "result": null,
             "error": null,
-            "latency_s": 0.2754201249917969
+            "latency_s": 0.34800429199822247
           }
         ],
         "contexts": {
@@ -2568,14 +2608,14 @@
         "llm_calls": 2,
         "input_tokens": 2282,
         "output_tokens": 83,
-        "latency_s": 20.624242624966428,
+        "latency_s": 27.94377495907247,
         "stopped": "answer",
         "framework": "plain",
         "revisions": 0,
         "unresolved_issues": 0
       },
       "error": null,
-      "latency_s": 20.63706199999433,
+      "latency_s": 27.94696633401327,
       "cost_usd": 0.0,
       "input_tokens": 2282,
       "output_tokens": 83,
@@ -2602,7 +2642,9 @@
         "rag_answer": {
           "correct": true,
           "declined": false,
-          "kind": "numeric"
+          "kind": "numeric",
+          "headline": "$541 million",
+          "gold_appears_later": false
         },
         "rag_citations": {
           "valid": true,
@@ -2639,9 +2681,10 @@
     "agent_trajectory/steps": 1.0869565217391304,
     "agent_trajectory/tool_errors": 0.0,
     "agent_trajectory/within_budget": 1.0,
-    "rag_answer/correct": 0.7391304347826086,
+    "rag_answer/correct": 0.6956521739130435,
     "rag_answer/coverage": 1.0,
     "rag_answer/declined": 0.0,
+    "rag_answer/gold_appears_later": 0.047619047619047616,
     "rag_citations/fabricated": 0.0,
     "rag_citations/has_citation": 1.0,
     "rag_citations/precision": 0.7391304347826086,
@@ -2666,8 +2709,8 @@
     ],
     "agent_trajectory/ok_n": 23,
     "rag_answer/correct_ci": [
-      0.5652173913043478,
-      0.9130434782608695
+      0.5217391304347826,
+      0.8695652173913043
     ],
     "rag_answer/correct_n": 23,
     "rag_citations/valid_ci": [
@@ -2686,12 +2729,12 @@
       0.782608695652174
     ],
     "error_rate": 0.0,
-    "latency_p50_s": 33.86737608304247,
-    "latency_p95_s": 42.93836570031708,
+    "latency_p50_s": 41.800795916002244,
+    "latency_p95_s": 54.12489237861009,
     "cost_total_usd": 0.0,
     "cost_per_example_usd": 0.0,
     "tokens_total": 75028,
-    "output_tokens_per_s": 2.890542979963877,
+    "output_tokens_per_s": 2.3331835671378975,
     "output_tokens_mean": 94.21739130434783
   },
   "slices": {
@@ -2799,7 +2842,7 @@
       "project": "evaltrace-rag"
     }
   },
-  "started_at": 1797929127.696308,
-  "duration_s": 959.5200259685516,
+  "started_at": 1798093948.2516181,
+  "duration_s": 1156.4503219127655,
   "extras": {}
 }
