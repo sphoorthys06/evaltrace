@@ -312,3 +312,18 @@ def test_langgraph_caps_judge_calls(index):
     ], verdicts=[True, True])
     tr = lg(llm, index, max_claims=2).run("q")
     assert tr.revisions == 0 and llm.verdicts == []
+
+
+@pytest.mark.parametrize("answer,want", [
+    ("Apple's revenue was $391,035 million. Microsoft's was $245,122 million. Apple had higher total revenue.", True),
+    ("Apple had higher revenue than Microsoft in fiscal 2024.", True),
+    ("Microsoft earned $5,574 million. JPMorgan earned $58,471 million. JPMorgan Chase earned more than Microsoft.", False),
+    ("Microsoft earned $88,136 million and JPMorgan $58,471 million, so Microsoft earned more.", True),
+    ("I compared Apple and Microsoft. Microsoft had higher revenue than Apple.", False),
+])
+def test_comparison_verdict(answer, want):
+    if "Apple" in answer:
+        e = ex(winner="Apple|AAPL", loser="Microsoft|MSFT")
+    else:
+        e = ex(winner="Microsoft|MSFT", loser="JPMorgan|JPM")
+    assert s("rag_answer").score(e, {"answer": answer})["correct"] is want

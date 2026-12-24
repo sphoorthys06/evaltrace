@@ -12,7 +12,8 @@ returns (or is adapted to) this shape:
 Expected fields per test case (all optional except what a scorer needs):
 
     {"answer": "1.64%" | 391035 | "Cupertino",    # gold answer (number or text)
-     "answer_contains": ["...", "..."],           # or: phrases that must appear
+     "answer_contains": ["...", "..."],           # or: phrases that must appear ("A|B" = either)
+     "winner": "Apple|AAPL", "loser": "Microsoft|MSFT",  # or: comparison verdict
      "answerable": true,                          # false -> the system should decline
      "evidence": ["net sales were $391.0 billion"],  # text that proves a passage is relevant
      "relevant_ids": ["AAPL-2024-10K#item7-004"], # or: exact gold chunk ids
@@ -219,6 +220,8 @@ class RagAnswer(Scorer):
             return {"correct": ok, "declined": False, "kind": "numeric",
                     "headline": headline["text"] if headline else None,
                     "gold_appears_later": (not ok) and any(self._matches(n, g) for n in nums[1:])}
+        if exp.get("winner"):
+            return self._comparison(exp, ans)
         phrases = exp.get("answer_contains") or ([gold] if gold else [])
         if not phrases:
             return NA
@@ -226,6 +229,28 @@ class RagAnswer(Scorer):
         hits = [p for p in phrases if any(_norm(alt) in _norm(ans) for alt in str(p).split("|"))]
         return {"correct": len(hits) == len(phrases), "coverage": len(hits) / len(phrases),
                 "declined": False, "kind": "text"}
+
+
+    @staticmethod
+    def _first_pos(text: str, names: str) -> int:
+        low = _norm(text)
+        hits = [low.find(_norm(n)) for n in names.split("|")]
+        hits = [h for h in hits if h >= 0]
+        return min(hits) if hits else -1
+
+    def _comparison(self, exp: dict[str, Any], ans: str) -> dict[str, Any]:
+        """Which-is-bigger questions. Naming the winner somewhere isn't enough: answers mention
+        both sides. The verdict is the last sentence that names a company; the winner must be
+        named there before the loser ("Apple had higher revenue than Microsoft")."""
+        text = re.sub(r"\[[^\]]*#[^\]]*\]", "", ans)
+        sents = [x for x in re.split(r"(?<=[.!?])\s+|\n+", text) if x.strip()]
+        winner, loser = exp["winner"], exp.get("loser", "")
+        verdict = next((x for x in reversed(sents)
+                        if self._first_pos(x, winner) >= 0 or (loser and self._first_pos(x, loser) >= 0)), "")
+        w = self._first_pos(verdict, winner)
+        l = self._first_pos(verdict, loser) if loser else -1
+        ok = w >= 0 and (l < 0 or w < l)
+        return {"correct": ok, "declined": False, "kind": "comparison", "verdict": verdict.strip()[:200]}
 
 
 # ------------------------------------------------------------------ citations
