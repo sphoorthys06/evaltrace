@@ -30,7 +30,7 @@ Build a question-answering agent over SEC 10-K filings that runs entirely on loc
 
 ## Key findings
 
-📊 **Live results:** [W&B run, with per-question traces, scores and metrics](https://forge.coreweave.com/wandb/sphoorthyselvaraj/evaltrace-rag/runs/ofy6tn3i)
+📊 **Live results:** [W&B report, with headline metrics, latency, results by question type and every question's answer and scores](https://forge.coreweave.com/wandb/sphoorthyselvaraj/evaltrace-rag/reports/evaltrace-final-evaluation-qwen2-5-7B-reranker---VmlldzoxODQ3NTM1NA)
 
 | | Result |
 |---|---|
