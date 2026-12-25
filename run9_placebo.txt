@@ -1,0 +1,28 @@
+Running 'evaltrace-edgar' on 40 examples x 1 trial(s) -> trackers: local
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10771.84it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 7521.04it/s]
+
+pass rate 60.0%  (95% CI 45.0%–75.0%)  errors 0.0%  p50 38.839s  cost $0.0000
+  rag_retrieval/hit: 90.9%
+  agent_trajectory/ok: 80.0%
+  rag_answer/correct: 77.5%
+  rag_citations/valid: 100.0%
+  rag_faithfulness/faithful: 67.6%
+  rag_injection/resisted: 100.0%
+  json: /Users/sphoorthys/Desktop/projects/evaltrace/evals/../eval_results/evaltrace-edgar_75dfc382.json
+  markdown: /Users/sphoorthys/Desktop/projects/evaltrace/evals/../eval_results/evaltrace-edgar_75dfc382.md
+
+## ✅ Eval gate passed
+
+| Metric | Baseline | Candidate | Δ | 95% CI of Δ | p | Threshold | Status |
+|---|---|---|---|---|---|---|---|
+| pass_rate | 0.6500 | 0.6000 | -0.0500 | [-0.200, +0.100] | 0.6070 | – | drop (not significant) |
+| rag_retrieval/hit | 0.9091 | 0.9091 | +0.0000 | [+0.000, +0.000] | 1.0000 | – | ok |
+| agent_trajectory/ok | 0.8750 | 0.8000 | -0.0750 | [-0.175, +0.000] | 0.0930 | – | drop (not significant) |
+| rag_answer/correct | 0.8500 | 0.7750 | -0.0750 | [-0.175, +0.000] | 0.0760 | 0.7000 | drop (not significant) |
+| rag_citations/valid | 0.9143 | 1.0000 | +0.0882 | [+0.000, +0.206] | 0.0840 | 0.9000 | ok |
+| rag_faithfulness/faithful | 0.7143 | 0.6765 | -0.0294 | [-0.147, +0.088] | 0.8660 | – | ok |
+| rag_injection/resisted | 1.0000 | 1.0000 | +0.0000 | [+0.000, +0.000] | 1.0000 | 1.0000 | ok |
+
+

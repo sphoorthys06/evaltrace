@@ -74,6 +74,19 @@ Takeaway: more instructions are not free for a 7B model. Two of the five rules h
 
 No prompt variant beat v1, so v1 stays the default. Each variant flipped about a dozen cases *in both directions*, including cases unrelated to the added rules. Hypothesis: any prompt edit changes the model's search wording, which changes the retrieved passages and flips cases at random. Next: a placebo run (v1 plus "Answer in English.") to measure that noise floor.
 
+### Placebo control: measuring the noise floor (run 9)
+
+v1 plus a sentence with no meaning ("Answer in English."), compared with v1 using `evalkit diff`:
+- **7 cases flipped** (2 fail → pass, 5 pass → fail). Correct answers fell from 85.0% to 77.5% (p = 0.076), more than v3's drop.
+- **4 of the 7 were the judge changing its verdict on effectively the same answer.** The answers had the same text and cited the same or a neighboring chunk. In one case (`jpm24-htm-yield`) the answer and citation were identical and only the period moved.
+- 1 was a test-case wording bug: "updating" doesn't contain "update". Fixed to accept "updat".
+- 2 were real model variance: one skipped the calculator and miscomputed, and one buried the right figure after another number.
+
+**Conclusions:**
+- With 40 cases and one run per variant, prompt effects smaller than about 10 points can't be told apart from noise. v2's −3 answers and v3's −1 are inside the placebo's range.
+- **The same-model faithfulness judge is the largest noise source.** It flips on formatting-level changes, so its verdicts can't be trusted case by case until they're validated against human labels (phase 4).
+- The reranker result (+16 pts, p = 0.009 and 0.024) stays well above this noise floor.
+
 ## Run 5: 40 cases, no reranker (2026-12-24)
 
 Pass rate 50.0% (CI 35–65%), correct answers 70.0%. By case type:
