@@ -7,3 +7,4 @@ data/edgar/raw/
 data/edgar/index/
 data/fixture/index/
 labels.csv
+.venv/
