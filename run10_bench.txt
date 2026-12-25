@@ -1,0 +1,24 @@
+
+=== plain|qwen2.5:7b-instruct|hybrid+rerank ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8470.33it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 8266.27it/s]
+accuracy 85.0%  p50 34.28s
+
+=== plain|qwen2.5:7b-instruct-q8_0|hybrid+rerank ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7716.82it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 7557.82it/s]
+accuracy 77.5%  p50 46.26s
+
+=== plain|llama3.1:8b|hybrid+rerank ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 5541.32it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 8617.93it/s]
+accuracy 45.0%  p50 46.36s
+
+=== plain|qwen2.5:3b-instruct|hybrid+rerank ===
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6507.31it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 8058.44it/s]
+accuracy 25.0%  p50 9.83s
+
+Pareto-optimal: plain|qwen2.5:3b-instruct|hybrid+rerank, plain|qwen2.5:7b-instruct|hybrid+rerank
+Tables -> eval_results/bench/bench.md, bench.csv, pareto.png

@@ -82,8 +82,11 @@ def build_agent(cfg: dict[str, Any]) -> RagAgent:
 def apply_overrides(cfg: dict[str, Any], model: str | None = None, retrieval_mode: str | None = None,
                     rerank: str | bool | None = None, k: int | None = None,
                     agent: str | None = None, check_claims: bool | None = None,
-                    max_revisions: int | None = None, prompt: str | None = None) -> dict[str, Any]:
+                    max_revisions: int | None = None, prompt: str | None = None,
+                    inline_tools: bool | None = None) -> dict[str, Any]:
     cfg = copy.deepcopy(cfg)
+    if inline_tools is not None:
+        cfg["llm"] = {**cfg.get("llm", {}), "inline_tools": bool(inline_tools)}
     if prompt:
         cfg.setdefault("agent", {})["prompt"] = prompt
     if agent:

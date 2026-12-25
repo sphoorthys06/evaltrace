@@ -400,3 +400,18 @@ def test_numeric_check_units_and_tables():
     assert check_numbers("Costs were $1.0 billion.", "Costs | 1,000 | 200")["all_supported"]
     assert check_numbers("Yield was 2.64%.", "Average yield (a) | 0.43 | 2.64")["all_supported"]
     assert not check_numbers("Costs rose $0.8 billion.", "$1.0 billion in 2024 versus $0.2 billion")["all_supported"]
+
+
+def test_inline_tool_calls_are_recovered():
+    from evaltrace.llm.clients import inline_tool_calls
+    text = 'Let me compute. {"name": "calculator", "parameters": {"expression": "(1436-740)/1436*100"}} then'
+    calls = inline_tool_calls(text, {"calculator", "search_docs"})
+    assert len(calls) == 1 and calls[0].name == "calculator" and "1436" in calls[0].args["expression"]
+    assert inline_tool_calls('{"name": "other", "parameters": {}}', {"calculator"}) == []
+    assert inline_tool_calls("no json here", {"calculator"}) == []
+
+
+def test_inline_tools_flag_reaches_llm_config():
+    from evaltrace.system import apply_overrides
+    cfg = apply_overrides(load_config(ROOT / "configs/edgar.yaml"), inline_tools=True)
+    assert cfg["llm"]["inline_tools"] is True

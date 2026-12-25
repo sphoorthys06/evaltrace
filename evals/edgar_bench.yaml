@@ -1,0 +1,16 @@
+# Phase 5 grid: code-based scorers only (no LLM judge), so latency isn't distorted by model swapping
+name: evaltrace-bench
+dataset: ../data/edgar/cases.jsonl
+target: evaltrace.system:predict
+target_kwargs: {config: configs/edgar.yaml}
+plugins: [evalkit.packs.rag_agent]
+scorers:
+  - type: rag_retrieval
+    k: 10
+  - agent_trajectory
+  - rag_answer
+  - rag_citations
+  - rag_injection
+run: {concurrency: 1, timeout_s: 300, retries: 1}
+trackers: [local]
+output_dir: ../eval_results

@@ -29,12 +29,39 @@ class LLMReply:
     latency_s: float = 0.0
 
 
+def inline_tool_calls(content: str, tool_names: set[str]) -> list[ToolCall]:
+    """Recover tool calls a model wrote as JSON text instead of using the tool-call channel,
+    e.g. '{"name": "calculator", "parameters": {"expression": "1+1"}}'. Some models (Llama 3.1
+    on Ollama, in our benchmark) do this often; without a fallback the text becomes the answer."""
+    calls: list[ToolCall] = []
+    dec = json.JSONDecoder()
+    i = 0
+    while (i := content.find("{", i)) != -1:
+        try:
+            obj, end = dec.raw_decode(content[i:])
+        except ValueError:
+            i += 1
+            continue
+        i += end
+        if isinstance(obj, dict) and obj.get("name") in tool_names:
+            args = obj.get("parameters", obj.get("arguments", {}))
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except ValueError:
+                    args = {"_raw": args}
+            calls.append(ToolCall(obj["name"], args if isinstance(args, dict) else {}))
+    return calls
+
+
 class OllamaClient:
     """Chat with tool calling via POST /api/chat (Ollama >= 0.3)."""
 
     def __init__(self, model: str, host: str = "http://localhost:11434", temperature: float = 0.0,
-                 num_ctx: int = 8192, seed: int | None = 0, timeout_s: float = 300, keep_alive: str = "10m"):
+                 num_ctx: int = 8192, seed: int | None = 0, timeout_s: float = 300, keep_alive: str = "10m",
+                 inline_tools: bool = False):
         self.model, self.host = model, host.rstrip("/")
+        self.inline_tools = inline_tools  # off by default so earlier runs stay comparable
         self.options = {"temperature": temperature, "num_ctx": num_ctx}
         if seed is not None:
             self.options["seed"] = seed
@@ -64,7 +91,13 @@ class OllamaClient:
                 except ValueError:
                     args = {"_raw": args}
             calls.append(ToolCall(fn.get("name", ""), args))
-        return LLMReply(content=msg.get("content", "") or "", tool_calls=calls,
+        content = msg.get("content", "") or ""
+        if not calls and self.inline_tools and tools:
+            names = {t["function"]["name"] for t in tools}
+            calls = inline_tool_calls(content, names)
+            if calls:
+                content = ""
+        return LLMReply(content=content, tool_calls=calls,
                         input_tokens=int(data.get("prompt_eval_count") or 0),
                         output_tokens=int(data.get("eval_count") or 0),
                         latency_s=time.perf_counter() - t0)
