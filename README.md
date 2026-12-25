@@ -4,7 +4,33 @@
 
 Most RAG demos report one accuracy number. This project measures retrieval, tool use, answers, citations, faithfulness and prompt-injection resistance separately, with confidence intervals, on a hand-checked test set. It then uses those measurements to make decisions and to test whether they hold up.
 
+## Problem
+
+Teams building RAG and agent systems usually judge them in one of three ways: with a single end-to-end accuracy number, with an LLM-as-judge score that nobody has checked against human judgment, or by eyeballing a few demo questions. Each hides the things that matter:
+
+- **Failures happen inside the pipeline.** A wrong answer can come from retrieval missing the evidence, the agent skipping a tool, bad arithmetic, a made-up citation, or an instruction planted in a document. One accuracy number can't tell these apart, so it can't tell you what to fix.
+- **Small test sets make noise look like progress.** With a few dozen questions, a prompt tweak can move accuracy by several points by chance. Without confidence intervals and paired comparisons, teams ship changes that did nothing, or roll back ones that helped.
+- **LLM judges are rarely validated.** If the judge disagrees with humans, every faithfulness score built on it is suspect, and nobody knows.
+- **Financial documents raise the bar.** Answers about 10-K filings must be numerically exact, tied to the right company, measure and year, and traceable to a source. A plausible-sounding answer that's wrong is worse than no answer.
+- **Local models change the trade-offs.** Running privately on a laptop means choosing between model sizes and quantization levels under tight memory, and quality vs latency has to be measured, not assumed.
+
+## Goal
+
+Build a question-answering agent over SEC 10-K filings that runs entirely on local models (a 16 GB laptop), and an evaluation system rigorous enough to guide its engineering. Specifically:
+
+1. **Grade every step,** not just the final answer: retrieval, tool use, the answer itself, citations, faithfulness to sources, and resistance to prompt injection.
+2. **Quantify uncertainty:** report 95% confidence intervals and use paired significance tests, so real improvements can be told apart from noise. Measure the noise floor directly with a placebo control.
+3. **Validate the judge:** measure the LLM judge's agreement with human labels (Cohen's kappa) before relying on it.
+4. **Use the evals to make decisions** and report what was learned, including what didn't work:
+   - Does a cross-encoder reranker improve retrieval and answers?
+   - Do prompt changes or a LangGraph self-check loop help?
+   - Can prompts, voting or code checks make a local judge trustworthy?
+   - Which local model and quantization level give the best quality for the latency?
+5. **Keep it reusable:** the evaluation framework (`evalkit`) works with any agent that returns a trace, and runs in CI with a regression gate.
+
 ## Key findings
+
+📊 **Live results:** [W&B run, with per-question traces, scores and metrics](https://forge.coreweave.com/wandb/sphoorthyselvaraj/evaltrace-rag/runs/ofy6tn3i)
 
 | | Result |
 |---|---|
