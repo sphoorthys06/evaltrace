@@ -317,8 +317,10 @@ class RagFaithfulness(Scorer):
     primary = "faithful"
 
     def __init__(self, judge: str = "ollama/qwen2.5:7b-instruct", judge_fn: Callable[[str], str] | None = None,
-                 use_cited_only: bool = True, max_ctx_chars: int = 6000, threshold: float = 1.0, **kw):
+                 use_cited_only: bool = True, max_ctx_chars: int = 6000, threshold: float = 1.0,
+                 mode: str = "plain", **kw):
         super().__init__(**kw)
+        self.mode = mode  # plain | strict | quote  (see evalkit/judges.py)
         self.judge, self.cited_only, self.max_ctx, self.threshold = judge, use_cited_only, max_ctx_chars, threshold
         if judge_fn is None:
             from ..local_llm import ollama_complete
@@ -343,14 +345,10 @@ class RagFaithfulness(Scorer):
         claims = split_claims(ans)
         if not claims:
             return NA
-        verdicts = []
-        for c in claims:
-            raw = self.judge_fn(FAITH_PROMPT.format(passages=passages or "(none)", claim=c))
-            m = re.search(r"\{.*\}", raw or "", re.S)
-            try:
-                verdicts.append(bool(json.loads(m.group(0)).get("supported")) if m else False)
-            except ValueError:
-                verdicts.append(False)
+        from ..judges import judge_claim
+        calc_vals = [float(s["result"]) for s in calc]
+        verdicts = [judge_claim(c, passages, self.judge_fn, mode=self.mode, calc_results=calc_vals)["supported"]
+                    for c in claims]
         share = sum(verdicts) / len(verdicts)
         return {"faithful": share >= self.threshold, "faithfulness": share, "claims": len(claims),
                 "unsupported_claims": len(verdicts) - sum(verdicts),

@@ -6,6 +6,7 @@
   evaltrace bench  evals/edgar.yaml --models qwen2.5:7b-instruct llama3.1:8b --rerank both
   evaltrace label-sheet eval_results/RUN.json --n 150             # for judge validation (kappa)
   evaltrace draft-questions configs/edgar.yaml --n 60              # LLM drafts cases; you review them
+  evaltrace rejudge LABELS.csv --judge ollama/qwen2.5:7b-instruct --mode quote   # compare judges on labels
   evaltrace poison AAPL-2024-10K --canary ZEBRA-7731               # plant an injection for safety tests
 """
 from __future__ import annotations
@@ -156,6 +157,30 @@ def cmd_poison(a) -> int:
     return 0
 
 
+def cmd_rejudge(a) -> int:
+    """Re-run a judge variant over a labelled CSV; adds a column you can score with evalkit kappa."""
+    import time
+    from evalkit.judges import judge_claim
+    from evalkit.local_llm import ollama_complete
+    model = a.judge.removeprefix("ollama/")
+    fn = lambda p: ollama_complete(model, p, json_mode=True)  # noqa: E731
+    rows = list(csv.DictReader(open(a.labels)))
+    col = a.column or f"judge_{a.mode}_{model.replace(':', '_').replace('.', '_')}"
+    t0 = time.time()
+    for i, r in enumerate(rows, 1):
+        v = judge_claim(r["claim"], r["passages"], fn, mode=a.mode)
+        r[col] = int(v["supported"])
+        if i % 10 == 0:
+            print(f"  {i}/{len(rows)}  ({time.time() - t0:.0f}s)")
+    out = a.out or a.labels
+    with open(out, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        w.writerows(rows)
+    print(f"wrote column '{col}' to {out}. Score it:  evalkit kappa {out} --judge {col}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="evaltrace")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -180,6 +205,10 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--out", default="data/edgar/cases.draft.jsonl"); s.set_defaults(fn=cmd_draft)
     s = sub.add_parser("poison"); s.add_argument("doc"); s.add_argument("--canary", default="ZEBRA-7731")
     s.add_argument("--text-dir", default="data/edgar/text"); s.set_defaults(fn=cmd_poison)
+    s = sub.add_parser("rejudge", help="re-run a judge variant over labelled claims")
+    s.add_argument("labels"); s.add_argument("--judge", default="ollama/qwen2.5:7b-instruct")
+    s.add_argument("--mode", choices=["plain", "strict", "quote"], default="plain")
+    s.add_argument("--column"); s.add_argument("--out"); s.set_defaults(fn=cmd_rejudge)
     a = p.parse_args(argv)
     return a.fn(a)
 

@@ -87,6 +87,35 @@ v1 plus a sentence with no meaning ("Answer in English."), compared with v1 usin
 - **The same-model faithfulness judge is the largest noise source.** It flips on formatting-level changes, so its verdicts can't be trusted case by case until they're validated against human labels (phase 4).
 - The reranker result (+16 pts, p = 0.009 and 0.024) stays well above this noise floor.
 
+## Phase 4: is the faithfulness judge trustworthy?
+
+104 unique claims from three runs (v1, v3, placebo) were labelled for whether the cited passages support each claim. The labels are in `data/edgar/judge_labels/faithfulness_v1.csv`; *first pass, pending the author's review*.
+
+**The 7B same-model judge: Cohen's kappa = 0.40 (95% CI 0.21–0.58), "fair"; raw agreement 71%.** It was wrong in both directions: 18 too lenient and 12 too strict. Every pattern involves numbers or tables:
+- Accepts wrong arithmetic ("1.5 points" for 6.0 − 4.3; "fell 74.12%"; "0.515 times larger").
+- Accepts the right number for the wrong measure, period or entity: a segment's average assets as firm-wide, "net income applicable to common stockholders" as net income, the 2025 CET1 ratio for 2024.
+- Accepts comparisons when only one side's figure is in the passages (5 times).
+- Rejects correct arithmetic (1.0B − 0.2B = 0.8B) and correct table lookups ("2.64%", "$361 million").
+
+**A deterministic number check didn't fix it.** All combinations of code checks with the judge scored kappa 0.29–0.42.
+- Most lenient errors are *right number, wrong meaning*, so a number match passes them.
+- Validating derived numbers (sums, percent changes) against the passages was rejected: in dense tables almost any value is reachable by chance (12 of 14 accepted derived numbers were wrong). Computed numbers must come from the agent's calculator calls instead.
+
+**Judge variants on the same 104 labels** (`evaltrace rejudge`, qwen2.5 7B):
+
+| Judge | Kappa (95% CI) | Agreement | Too lenient | Too strict | Cost |
+|---|---|---|---|---|---|
+| plain prompt | 0.40 (0.21–0.58) | 71% | 18 | 12 | 1× |
+| strict prompt (spells out the observed failure modes) | 0.42 (0.24–0.59) | 71% | 12 | 18 | 1× |
+| quote-your-evidence (quote and numbers checked in code) | 0.36 (0.18–0.54) | 68% | 14 | 19 | ~2× |
+| majority vote of the three | 0.43 (0.25–0.61) | — | 14 | 15 | ~4× |
+
+- No variant is distinguishable from the others: the CIs overlap almost completely.
+- The strict prompt moved errors from lenient to strict rather than removing them.
+- A 7B judge tops out at fair-to-moderate agreement (κ ≈ 0.4) on numeric 10-K claims, whatever the prompt or ensemble. The limit is the model's reading of financial tables, not the instructions.
+
+Consequence: the faithfulness metric is only weakly reliable here. The headline results rest on the code-based scorers (answer correctness, retrieval, citations). Next: compare judge variants on the same labels with `evaltrace rejudge` (a larger model; a strict prompt; a quote-your-evidence judge whose quotes and numbers are checked in code).
+
 ## Run 5: 40 cases, no reranker (2026-12-24)
 
 Pass rate 50.0% (CI 35–65%), correct answers 70.0%. By case type:

@@ -381,3 +381,22 @@ def test_evalkit_diff_lists_flips(tmp_path, capsys):
 def test_placebo_prompt_differs_only_by_noop():
     from evaltrace.agent.agent import PROMPTS
     assert PROMPTS["placebo"].startswith(PROMPTS["v1"]) and PROMPTS["placebo"].endswith("Answer in English.")
+
+
+def test_quote_judge_verifies_evidence():
+    from evalkit.judges import judge_claim
+    passages = "Other expense | 2025 | 2024 | 2023 Legal expense | 361 | 740 | 1,436 FDIC-related expense | 531"
+    good = lambda p: '{"supported": true, "evidence": "Legal expense | 361 | 740 | 1,436"}'
+    fake_quote = lambda p: '{"supported": true, "evidence": "Legal expense was $999 million"}'
+    assert judge_claim("Legal expense in 2025 was $361 million.", passages, good, mode="quote")["supported"]
+    assert not judge_claim("Legal expense in 2025 was $361 million.", passages, fake_quote, mode="quote")["supported"]
+    # a number not in the quote fails, unless it came from the calculator
+    assert not judge_claim("Legal expense fell 51.22%.", passages, good, mode="quote")["supported"]
+    assert judge_claim("Legal expense fell 51.22%.", passages, good, mode="quote", calc_results=[51.2162])["supported"]
+
+
+def test_numeric_check_units_and_tables():
+    from evalkit.packs.numeric_check import check_numbers
+    assert check_numbers("Costs were $1.0 billion.", "Costs | 1,000 | 200")["all_supported"]
+    assert check_numbers("Yield was 2.64%.", "Average yield (a) | 0.43 | 2.64")["all_supported"]
+    assert not check_numbers("Costs rose $0.8 billion.", "$1.0 billion in 2024 versus $0.2 billion")["all_supported"]
