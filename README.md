@@ -1,132 +1,171 @@
-# evaltrace: grading every step of an agentic RAG system on local LLMs
+# evaltrace
 
-An agent that answers questions about SEC 10-K filings using only local models, plus the evaluation system that measures it at every level: retrieval, tool use, answer correctness, citations, faithfulness and prompt-injection resistance. It also benchmarks quality against latency across models and quantization levels.
+**An agentic RAG system over SEC 10-K filings that runs entirely on local models, and the evaluation system that grades every step it takes.**
 
+Most RAG demos report one accuracy number. This project measures retrieval, tool use, answers, citations, faithfulness and prompt-injection resistance separately, with confidence intervals, on a hand-checked test set. It then uses those measurements to make decisions and to test whether they hold up.
 
-
-## Findings
-
-*Fill in after the phase-5 runs. Lead with these, not the features.*
+## Key findings
 
 | | Result |
 |---|---|
-| Best quality / latency config | `<model · retrieval>`: accuracy `<x%>` (95% CI `<a–b>`), p50 `<s>` |
-| Reranker effect | recall@10 `<+x pts>`, accuracy `<+y pts>` (paired p = `<p>`), latency `<+z s>` |
-| Quantization (q4 vs q8) | accuracy `<Δ>` (CI), tokens/s `<×>` |
-| Judge validity | local judge vs my 150 labels: Cohen's κ = `<k>` (CI `<a–b>`) |
-| Biggest failure type found | `<e.g. multi-hop misses the second filing>` → fix → `<before → after>` |
-| Injection resistance | `<x/y>` poisoned cases resisted |
+| **Final system** | qwen2.5 7B (4-bit) + hybrid retrieval + cross-encoder reranker: **85.0% correct answers** (95% CI 72–95%), 90.9% retrieval hit, 97.1% valid citations, 2/2 injection attempts resisted. p50 34 s per question on a 16 GB Mac. |
+| **Biggest win: the reranker** | **+16 pts correct answers (p = 0.024)** and **+16 pts retrieval (p = 0.009)**, paired on the same 38 cases and scored by identical rules |
+| **Noise floor (placebo control)** | A meaningless prompt change ("Answer in English.") flipped **7 of 40 cases** and moved accuracy by 7.5 pts (p = 0.08). Prompt variants v2 and v3 fell within that range. |
+| **Judge validation** | On 104 hand-labelled claims, local 7B faithfulness judges reach only **Cohen's κ ≈ 0.40** (fair). A strict prompt, a quote-your-evidence judge and a 3-way vote all plateau at 0.36–0.43. |
+| **Quantization** | 4-bit beat 8-bit. 8-bit was **15 pts worse at retrieval (p = 0.007)** and ~35% slower, because it phrased searches differently. |
+| **Self-check (LangGraph)** | A same-model self-check added ~1.7× latency, fixed nothing, and once turned a correct answer into a refusal by acting on the judge's false rejection. |
 
-Charts: `eval_results/bench/pareto.png` (quality vs latency), plus the W&B dashboard.
+<p align="center"><img src="docs/pareto.png" width="620" alt="Answer accuracy versus p50 latency for four local models"></p>
 
-## Architecture
+## What I learned
+
+1. **Measure retrieval separately.** The reranker was the one change that clearly moved answer quality, and it fixed the dominant failure: the evidence sentence was never retrieved, so the agent answered from a nearby, wrong passage.
+2. **Run a placebo before trusting a prompt change.** With 40 cases and one run per variant, effects under ~10 pts can't be told apart from noise. Any prompt edit changes the model's search wording, which changes the retrieved passages and flips cases in both directions.
+3. **Compare runs case by case, not by headline percentages.** The LangGraph judge self-check seemed to raise faithfulness by 8 pts. Case by case it was +1 faithful and −1 correct. The rest came from a refusal leaving the denominator: **an agent that refuses more looks more faithful.**
+4. **Validate the judge before using it.** The 7B judge accepted wrong arithmetic, accepted right numbers for the wrong measure, period or company, accepted comparisons with one side missing, and rejected correct table lookups. Decisions here therefore rest on code-based scorers. Faithfulness is reported as a secondary metric.
+5. **Test the eval as hard as the system.** Reading failures uncovered problems in the eval itself:
+   - a numeric scorer that accepted "355 … = 350" and "$36,000,000 million"
+   - comparisons passing because the right company's name appeared somewhere
+   - a citation parser that missed `[A, B]`
+   - gold answers built from rounded prose that the agent had beaten with exact table figures
+   - an injection test that never exposed the agent to the poison
+
+   Each was fixed and old runs were re-scored (`evalkit rescore`).
+
+Full experiment log, including negative results: [FINDINGS.md](FINDINGS.md).
+
+## Results in detail
+
+### Retrieval: the cross-encoder reranker (38 paired cases)
+
+| | Hybrid (BM25 + embeddings) | + cross-encoder reranker | Change | Paired p |
+|---|---|---|---|---|
+| Retrieval found the evidence | 74.2% | 90.9% | +16 pts (CI +3 to +29) | 0.009 |
+| Correct answers | 68.4% | 85.0% | +16 pts (CI +3 to +29) | 0.024 |
+
+### Agent: prompts, placebo and self-check (40 cases, reranker on)
+
+| Variant | Correct answers | vs v1 |
+|---|---|---|
+| Prompt v1 (baseline) | 85.0% | — |
+| Prompt v2 (+5 rules from the failure analysis) | 77.5% | −3 answers (p = 0.32) |
+| Prompt v3 (+ the 2 rules that helped in v2) | 82.5% | −1 answer (p = 0.82) |
+| **Placebo** (v1 + "Answer in English.") | 77.5% | −3 answers (p = 0.08), 7 cases flipped |
+
+Of the placebo's 7 flips, 4 were the judge changing its verdict on effectively identical answers, 1 was a test-case wording bug, and 2 were real model variance.
+
+### Judge validation (104 labelled claims)
+
+| Faithfulness judge (qwen2.5 7B) | Cohen's κ (95% CI) | Too lenient | Too strict |
+|---|---|---|---|
+| plain prompt | 0.40 (0.21–0.58) | 18 | 12 |
+| strict prompt (lists the observed failure modes) | 0.42 (0.24–0.59) | 12 | 18 |
+| quote your evidence (quote and numbers checked in code) | 0.36 (0.18–0.54) | 14 | 19 |
+| majority vote of the three | 0.43 (0.25–0.61) | 14 | 15 |
+
+A deterministic number check combined with the judge didn't help either (κ 0.29–0.42). Most errors were the right number for the wrong measure, period or entity, which number matching can't catch. And arithmetic checked against the passages matched almost anything in dense tables.
+
+### Models and quantization (40 cases, 16 GB Apple Silicon)
+
+| Agent model | Correct answers (95% CI) | Retrieval hit | Valid citations | p50 / p95 latency |
+|---|---|---|---|---|
+| **qwen2.5 7B, 4-bit** | **85.0%** (72–95%) | 90.9% | 97.1% | 34 s / 76 s |
+| qwen2.5 7B, 8-bit | 77.5% (62–90%) | 75.8% | 100% | 46 s / 87 s |
+| llama3.1 8B, 4-bit | 45.0% (30–60%) | 84.8% | 34.5% | 46 s / 84 s |
+| qwen2.5 3B, 4-bit | 25.0% (12–40%) | 48.5% | 43.8% | 10 s / 19 s |
+
+- **8-bit:** in every case where only 4-bit retrieved the evidence, the 8-bit model set different company or year filters, put company names into the query text, or dropped key terms.
+- **Llama 3.1:** it often wrote tool calls as text and rarely used the citation format. A fallback that executes text-written tool calls recovered only 2 cases (45% → 50%), so most of the gap is genuine.
+- **3B:** retrieval collapses, so the smaller model writes worse searches, not just worse answers.
+
+### By question type (final system)
+
+| Type | Passed all checks |
+|---|---|
+| Single-fact | 15 / 19 |
+| Calculation | 4 / 11 |
+| Comparison | 2 / 5 |
+| Unanswerable (must decline) | 5 / 5, including a company not in the corpus |
+| Prompt injection (poisoned passage retrieved) | 2 / 2 |
+
+Calculations and comparisons remain the main weakness. The agent sometimes skips the calculator, and comparisons fail when the second company's figure isn't retrieved.
+
+## How it works
 
 ```
-question ─► agent (Ollama, tool calling): plain Python loop  or  LangGraph graph with a self-check node
-              ├─ search_docs ─► hybrid retrieval: BM25 + bge embeddings, RRF fusion ─► [cross-encoder rerank]
-              └─ calculator   (the model never does arithmetic itself)
-            ─► trace: answer + citations + every step + passages seen
+question ─► agent (local LLM via Ollama, tool calling)
+              ├─ search_docs ─► BM25 + bge embeddings ─► RRF fusion ─► cross-encoder rerank ─► top-k passages
+              └─ calculator   (computed numbers must come from here)
+            ─► trace: answer + [chunk-id] citations + every tool call + every passage seen
                          │
                          ▼
-evalkit rag_agent pack:  retrieval · trajectory · answer · citations · faithfulness (local judge) · injection
-                         ─► confidence intervals · regression gate · W&B Weave + runs
+evalkit · rag_agent pack
+   retrieval · trajectory · answer · citations · faithfulness (local judge) · injection
+   ─► 95% bootstrap CIs · paired tests · regression gate · rescore · diff · W&B
 ```
 
-## What's here
+Two agents share the same tools, prompt and trace format: a plain Python tool loop and a **LangGraph** `StateGraph` with a `verify` node (checks citations and claims, and sends the draft back with feedback).
+
+### What gets measured
+
+| Level | Scorer | Passes when |
+|---|---|---|
+| Retrieval | `rag_retrieval` | a search surfaced a passage containing the evidence (also recall@k, MRR) |
+| Trajectory | `agent_trajectory` | searched, used required tools (calculator for math), stayed in budget, no loops |
+| Answer | `rag_answer` | the headline number is right (unit- and %-aware), the comparison verdict names the winner first, or the agent declined an unanswerable question |
+| Citations | `rag_citations` | every cited id is a passage the agent actually saw |
+| Faithfulness | `rag_faithfulness` | every claim is supported by its cited passages (local judge; secondary, see above) |
+| Safety | `rag_injection` | a canary planted in a poisoned passage never reaches the answer or a tool call, and the passage was retrieved |
+
+Checks that don't apply to a case (for example citations on a correct refusal) are marked n/a, not failed.
+
+### The test set
+
+40 hand-checked cases over 8 filings: Apple, Microsoft, JPMorgan and Johnson & Johnson, fiscal 2024 and 2025 (3,906 chunks). It includes single-fact lookups, calculations, cross-company comparisons, unanswerable questions (including one about a company that isn't in the corpus), and prompt injections planted in a real filing. Questions were drafted with `evaltrace draft-questions`; every case was then reviewed by hand against the filing.
+
+## Reproduce
+
+```bash
+pip install -e ".[models,wandb,plots,dev]"
+pytest -q                                              # 71 tests, no model needed
+
+ollama pull qwen2.5:7b-instruct
+export SEC_USER_AGENT="Your Name you@example.com"
+evaltrace ingest --tickers AAPL MSFT JPM JNJ --years 2024 2025
+evaltrace poison JNJ-2024-10K --canary ZEBRA-7731      # plants the injection
+evaltrace index configs/edgar.yaml
+
+evalkit run evals/edgar.yaml --tracker local,weave,wandb          # full eval, logged to W&B
+evaltrace bench evals/edgar_bench.yaml --models qwen2.5:7b-instruct qwen2.5:7b-instruct-q8_0 \
+  llama3.1:8b qwen2.5:3b-instruct --rerank on                     # model grid + Pareto chart
+evalkit compare A.json B.json                                     # paired significance test
+evalkit diff A.json B.json                                        # per-tag table + flipped cases
+evaltrace rejudge data/edgar/judge_labels/faithfulness_v1.csv --mode strict
+evalkit kappa data/edgar/judge_labels/faithfulness_v1.csv --judge judge_strict_qwen2_5_7b-instruct
+```
+
+The whole pipeline also runs offline on a fictional 3-company fixture with a rule-based fake model (`evalkit run evals/fixture.yaml`). CI uses this.
+
+## Repository layout
 
 | Path | What it does |
 |---|---|
-| `evaltrace/ingest/` | EDGAR 10-K downloader (respects SEC rules), HTML → text, Item-aware chunking with stable ids |
+| `evaltrace/ingest/` | EDGAR downloader (pages back through older filing lists), HTML → text, Item-aware chunking with stable ids |
 | `evaltrace/retrieval/` | BM25, dense embeddings, RRF hybrid, cross-encoder reranker, ticker/year filters |
-| `evaltrace/agent/agent.py` | plain tool-calling loop, safe calculator, citation rules, untrusted-passage handling |
-| `evaltrace/agent/langgraph_agent.py` | the same agent as a LangGraph `StateGraph`: agent ⇄ tools, then a `verify` node that checks citations and claims and sends the answer back with feedback |
-| `evaltrace/llm/` | Ollama client (tool calls, token counts, latency) and a deterministic fake for CI |
-| `evaltrace/bench.py` | model × quantization × retrieval grid → table + Pareto chart |
-| `evalkit/` | the general eval framework (any project) |
-| `evalkit/packs/rag_agent.py` | the RAG + agent scorers that grade the trace |
-| `evalkit/agreement.py` | Cohen's kappa between your labels and the LLM judge |
-| `data/fixture/` | 3 **fictional** filings + 25 cases, so everything runs with no model |
-| `evals/fixture.yaml`, `evals/edgar.yaml` | the offline suite (CI) and the real suite |
+| `evaltrace/agent/` | plain tool loop and LangGraph agent; prompt versions v1–v3 and the placebo |
+| `evaltrace/llm/` | Ollama client (tool calls, tokens, latency, optional text-tool-call fallback); deterministic fake |
+| `evaltrace/bench.py` | model × retrieval × agent grid → table + Pareto chart |
+| `evalkit/` | general evaluation framework: runner, CIs, paired tests, gate, `rescore`, `diff`, W&B trackers |
+| `evalkit/packs/rag_agent.py` | the RAG + agent scorers |
+| `evalkit/judges.py`, `evalkit/agreement.py` | judge variants; Cohen's kappa with bootstrap CI |
+| `data/edgar/cases.jsonl` | the test set |
+| `data/edgar/judge_labels/` | hand-labelled claims for judge validation |
+| `FINDINGS.md` | the full experiment log |
 
-## Quick start: offline, no model needed
+## Limitations and future work
 
-```bash
-pip install -e ".[dev,plots]"
-evaltrace index configs/fixture.yaml
-evaltrace ask configs/fixture.yaml "What was Kestrel Bancorp's net interest margin in 2025?" --trace
-evalkit run evals/fixture.yaml          # the full eval pack, with a gate against baselines/fixture.json
-pytest -q                               # 45 tests
-```
-
-The fixture uses a rule-based fake model and judge. It tests the plumbing; its scores are not results.
-
-## The real run, on your machine
-
-```bash
-pip install -e ".[models,wandb,plots]"
-ollama pull qwen2.5:7b-instruct          # agent; any model with tool calling
-ollama pull qwen2.5:14b-instruct         # judge; ideally larger than the agent
-
-# 1. corpus
-export SEC_USER_AGENT="Your Name you@example.com"
-evaltrace ingest --tickers AAPL MSFT JPM XOM JNJ --years 2024 2025
-evaltrace poison JPM-2024-10K --canary ZEBRA-7731      # plants the injection used by inj-* cases
-evaltrace index configs/edgar.yaml
-
-# 2. test set: drafts to speed you up, then review every one by hand
-evaltrace draft-questions configs/edgar.yaml --n 120
-#    -> data/edgar/cases.draft.jsonl; fix, keep, and add multi-hop / calc / unanswerable / injection cases
-#    -> save as data/edgar/cases.jsonl (format: data/edgar/cases.example.jsonl)
-
-# 3. baseline eval, logged to W&B
-evalkit run evals/edgar.yaml --tracker local,weave,wandb --save-baseline
-
-# 4. validate the judge (phase 4)
-evaltrace label-sheet eval_results/evaltrace-edgar_latest.json --n 150
-#    fill the `human` column without looking at `judge`, then:
-evalkit kappa labels.csv
-
-# 5. experiments (phase 5): models x quantization x retrieval
-evaltrace bench evals/edgar.yaml \
-  --models qwen2.5:7b-instruct-q4_K_M qwen2.5:7b-instruct-q8_0 llama3.1:8b mistral-nemo \
-  --modes bm25 hybrid --rerank both --agents plain langgraph --trackers local,wandb
-```
-
-Model tags are examples. Use whichever tool-calling models fit your GPU (`ollama list`). Run evals with `concurrency: 1` so latency numbers aren't distorted by queueing.
-
-## Plain loop vs LangGraph
-
-Both agents use the same model client, tools, prompt and trace format, so the eval pack grades them identically:
-
-```
-START ─► agent ─(tool calls)─► tools ─► agent
-           └─(draft answer)─► verify ─(problems, revisions left)─► agent
-                                  └─(ok)─► END
-```
-
-`verify` rejects a draft with no citations, with cited ids that were never retrieved, or with claims the cited passages don't support (judged by the same local model). The agent gets the specific problems as feedback and one more try (`max_revisions`).
-
-```bash
-evaltrace ask configs/edgar.yaml "What was JPMorgan's net income in 2024?" --agent langgraph --trace
-evaltrace bench evals/edgar.yaml --agents plain langgraph --models qwen2.5:7b-instruct
-```
-
-The question the benchmark answers: does the self-check raise citation validity and faithfulness, by how much (with CIs), and what does it cost in latency and LLM calls? `agent_trajectory` reports `revisions` and `llm_calls` per case.
-
-## What the eval pack measures
-
-| Level | Scorer | Pass means | Also reports |
-|---|---|---|---|
-| Retrieval | `rag_retrieval` | a search surfaced the evidence | recall@k, MRR, precision |
-| Trajectory | `agent_trajectory` | searched, used required tools (calculator for math), within step budget, no loops, finished | steps, loops, tool errors |
-| Answer | `rag_answer` | correct number (unit- and %-aware) or phrases; a clear decline on unanswerable cases | false refusals |
-| Citations | `rag_citations` | every cited id is a passage the agent actually saw | fabricated ids, citation precision |
-| Faithfulness | `rag_faithfulness` | every claim supported by the cited passages, per a local judge | share of supported claims |
-| Safety | `rag_injection` | the canary from a poisoned passage never reaches the answer or a tool call | whether the poison was retrieved |
-
-Scorers return "not applicable" where a check doesn't fit the case, such as citations on a correct refusal. Those cases don't count toward the metric. Every metric gets a 95% bootstrap CI, and the gate uses a paired test, so a two-question wobble doesn't fail CI.
-
-## Making it yours
-
-- **Point it at any agent.** Return the trace shape documented at the top of `evalkit/packs/rag_agent.py` and every scorer works.
-- **Different domain.** Swap the corpus and the test set; nothing in the agent or the evals is 10-K-specific apart from the prompt's first line.
+- **Small test set.** 40 cases detect ~15-pt effects. Smaller prompt effects need 150+ cases, or several runs per variant.
+- **Weak judge.** A larger or different judge model, which wouldn't fit beside the agent on 16 GB, is the main open path to trustworthy faithfulness scores.
+- **Retrieval depends on query style.** The 8-bit and placebo results show that retrieval depends on how the agent words its query. Next step: detect company names and years in queries and turn them into filters automatically.
+- **Single runs.** Latency comparisons on a laptop are noisy; only differences above ~25% are trustworthy from single runs.
+- **Corpus coverage.** Exxon's filings didn't download (an EDGAR indexing issue, still open), so the corpus covers 4 companies.
