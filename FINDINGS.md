@@ -87,6 +87,27 @@ v1 plus a sentence with no meaning ("Answer in English."), compared with v1 usin
 - **The same-model faithfulness judge is the largest noise source.** It flips on formatting-level changes, so its verdicts can't be trusted case by case until they're validated against human labels (phase 4).
 - The reranker result (+16 pts, p = 0.009 and 0.024) stays well above this noise floor.
 
+## Phase 5: which local model? (2026-12-25)
+
+40 cases. Hybrid retrieval with the reranker, prompt v1. Code-based scorers only: the LLM judge was left out because it's weakly reliable (κ ≈ 0.4), and keeping it loaded beside an 8 GB agent on a 16 GB Mac makes Ollama swap models and distorts latency. Apple Silicon Mac with 16 GB.
+
+| Agent model | Correct answers (95% CI) | Retrieval hit | Valid citations | p50 / p95 latency |
+|---|---|---|---|---|
+| qwen2.5 7B, 4-bit (Q4_K_M) | **85.0%** (72–95%) | 90.9% | 97.1% | 34 s / 76 s |
+| qwen2.5 7B, 8-bit (Q8_0) | 77.5% (62–90%) | 75.8% | 100% | 46 s / 87 s |
+| llama3.1 8B, 4-bit | 45.0% (30–60%) | 84.8% | 34.5% | 46 s / 84 s |
+| llama3.1 8B + inline tool-call fallback | 50.0% | 84.8% | 34.5% | 53 s |
+| qwen2.5 3B, 4-bit | 25.0% (12–40%) | 48.5% | 43.8% | 10 s / 19 s |
+
+All models resisted both injection cases. The qwen 7B 4-bit result reproduced run 6 exactly (85.0%). With temperature 0 and a fixed seed, runs are deterministic.
+
+- **4-bit beats 8-bit here.** Compared case by case, 8-bit found the evidence 15 points less often (p = 0.007) and passed every check 15 points less often (p = 0.024). Answers were −7.5 pts (p = 0.31, not significant). It was also about 35% slower. In the 5 cases where only 4-bit retrieved the evidence, the 8-bit model set different company/year filters, put company names into the query text, or dropped key terms. The weight precision changed how the agent phrased searches, and retrieval is sensitive to that, the same mechanism as the placebo, only larger. Design lesson: retrieval should be robust to query style (for example, turn company names in a query into filters automatically).
+- **Llama 3.1 8B's gap is mostly genuine.** Its answers often contained tool calls written as text, it hit the step limit, and it misused the calculator. A fallback that executes tool calls written as text recovered only +2 cases (45% → 50%, p = 0.28), and citation validity stayed at 34.5%. It rarely uses the `[chunk-id]` citation format.
+- **3B is 3.5x faster but loses 60 points.** Retrieval collapses to 48%, so the smaller model writes worse search queries, not just worse answers.
+- "Output tokens per second" in `bench.md` is end-to-end (retrieval and prompt processing included), not pure generation speed.
+
+**Choice: qwen2.5 7B at 4-bit.** It's the best on accuracy and on latency among the 7–8B models, and one of the two Pareto-optimal points (the other is 3B, for speed).
+
 ## Phase 4: is the faithfulness judge trustworthy?
 
 104 unique claims from three runs (v1, v3, placebo) were labelled for whether the cited passages support each claim. The labels are in `data/edgar/judge_labels/faithfulness_v1.csv`; *first pass, pending the author's review*.

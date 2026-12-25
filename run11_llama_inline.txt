@@ -1,0 +1,26 @@
+Running 'evaltrace-bench' on 40 examples x 1 trial(s) -> trackers: local
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10589.66it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 8702.05it/s]
+
+pass rate 22.5%  (95% CI 10.0%–35.0%)  errors 0.0%  p50 52.533s  cost $0.0000
+  rag_retrieval/hit: 84.8%
+  agent_trajectory/ok: 62.5%
+  rag_answer/correct: 50.0%
+  rag_citations/valid: 34.5%
+  rag_injection/resisted: 100.0%
+  json: /Users/sphoorthys/Desktop/projects/evaltrace/evals/../eval_results/evaltrace-bench_df1167e8.json
+  markdown: /Users/sphoorthys/Desktop/projects/evaltrace/evals/../eval_results/evaltrace-bench_df1167e8.md
+
+## ✅ Eval gate passed
+
+| Metric | Baseline | Candidate | Δ | 95% CI of Δ | p | Threshold | Status |
+|---|---|---|---|---|---|---|---|
+| pass_rate | – | 0.2250 | – | – | – | – | ok |
+| rag_retrieval/hit | – | 0.8485 | – | – | – | – | ok |
+| agent_trajectory/ok | – | 0.6250 | – | – | – | – | ok |
+| rag_answer/correct | – | 0.5000 | – | – | – | – | ok |
+| rag_citations/valid | – | 0.3448 | – | – | – | – | ok |
+| rag_injection/resisted | – | 1.0000 | – | – | – | – | ok |
+
+
