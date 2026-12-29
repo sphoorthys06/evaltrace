@@ -5,6 +5,7 @@
   evalkit report RESULT.json
   evalkit rescore OLD_RESULT.json CONFIG [--keep rag_faithfulness]
   evalkit diff A.json B.json
+  evalkit upload RESULT.json --project NAME
   evalkit kappa LABELS.csv
   evalkit scorers
 
@@ -145,6 +146,13 @@ def cmd_diff(a: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_upload(a: argparse.Namespace) -> int:
+    from .trackers import upload_result
+    url = upload_result(a.result, a.project, a.entity, a.name)
+    print(f"Uploaded {a.result} -> {url}")
+    return 0
+
+
 def cmd_kappa(a: argparse.Namespace) -> int:
     from .agreement import agreement_report
     r = agreement_report(a.labels_csv, a.human, a.judge)
@@ -185,6 +193,12 @@ def main(argv: list[str] | None = None) -> int:
     d.add_argument("b")
     d.add_argument("--width", type=int, default=160)
     d.set_defaults(fn=cmd_diff)
+    u = sub.add_parser("upload", help="send a saved result to W&B as a run (no re-run)")
+    u.add_argument("result")
+    u.add_argument("--project", default=os.getenv("WANDB_PROJECT", "evalkit"))
+    u.add_argument("--entity", default=os.getenv("WANDB_ENTITY"))
+    u.add_argument("--name")
+    u.set_defaults(fn=cmd_upload)
     k = sub.add_parser("kappa", help="agreement between human labels and the LLM judge")
     k.add_argument("labels_csv")
     k.add_argument("--human", default="human")

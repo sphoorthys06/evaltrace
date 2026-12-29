@@ -92,14 +92,37 @@ class WandbTracker(Tracker):
         self.run = None
         self.url: str | None = None
 
-    def start(self, result: EvalResult, dataset: Dataset) -> None:
+    def start(self, result: EvalResult, dataset: Dataset | None = None) -> None:
         import wandb
         self.run = wandb.init(name=f"{result.name}-{result.run_id}", reinit="finish_previous",
-                              config={**result.config, "dataset": dataset.name,
-                                      "dataset_version": dataset.version, "n_examples": len(dataset),
+                              config={**result.config, "dataset": result.dataset,
+                                      "dataset_version": result.dataset_version,
+                                      "n_examples": len(dataset) if dataset is not None else
+                                      len({r.example_id for r in result.records}),
                                       "target": result.target, "git_sha": os.getenv("GITHUB_SHA", "")},
                               **{k: v for k, v in self.kw.items() if v is not None})
         self.url = getattr(self.run, "url", None)
+
+    @staticmethod
+    def _charts(result: EvalResult, table) -> dict[str, Any]:
+        """Charts W&B can draw from a single eval. An eval has one value per metric, not a
+        series over training steps, so line charts stay empty; bars and histograms don't."""
+        import wandb
+        m = result.metrics
+        rates = ["pass_rate", *result.primaries]
+        ht = wandb.Table(columns=["metric", "value"])
+        for k in rates:
+            if isinstance(m.get(k), (int, float)):
+                ht.add_data(k.split("/")[0] if "/" in k else k, float(m[k]))
+        lt = wandb.Table(columns=["percentile", "seconds"])
+        for k, label in (("latency_p50_s", "p50"), ("latency_p95_s", "p95")):
+            if isinstance(m.get(k), (int, float)):
+                lt.add_data(label, float(m[k]))
+        return {
+            "charts/headline_metrics": wandb.plot.bar(ht, "metric", "value", title="Headline metrics (share of cases)"),
+            "charts/latency": wandb.plot.bar(lt, "percentile", "seconds", title="Latency per question (s)"),
+            "charts/latency_histogram": wandb.plot.histogram(table, "latency_s", title="Latency per question (s)"),
+        }
 
     def finish(self, result: EvalResult) -> None:
         import json
@@ -121,13 +144,15 @@ class WandbTracker(Tracker):
                 v = r.scores.get(s, {}).get(k)
                 row.append(v if isinstance(v, (int, float, bool, str)) or v is None else str(v))
             table.add_data(*row)
-        log: dict[str, Any] = {"predictions": table}
+        log: dict[str, Any] = {"predictions": table, **self._charts(result, table)}
+        # also put each headline number in the run history, so W&B's auto panels show a value
+        log.update({k: v for k, v in _flat(result.metrics).items() if not k.endswith("_n")})
         if result.slices:
             st = wandb.Table(columns=["tag", "n", "pass_rate", "error_rate"])
             for t, s in result.slices.items():
                 st.add_data(t, s["n"], s["pass_rate"], s["error_rate"])
             log["slices"] = st
-            log["slice_pass_rate"] = wandb.plot.bar(st, "tag", "pass_rate", title="Pass rate by tag")
+            log["charts/pass_rate_by_tag"] = wandb.plot.bar(st, "tag", "pass_rate", title="Pass rate by question type")
         for key, conf in result.extras.items():
             if key.endswith("/confusion"):
                 labels = sorted(set(conf) | {p for row in conf.values() for p in row})
@@ -156,3 +181,14 @@ def build_trackers(names: list[str], cfg: dict[str, Any], out_dir: str | Path) -
         else:
             raise ValueError(f"Unknown tracker '{n}' (use local, weave, wandb)")
     return trackers
+
+
+def upload_result(path: str | Path, project: str, entity: str | None = None, name: str | None = None) -> str | None:
+    """Send an eval that already ran (its saved JSON) to W&B as a new run. No re-run needed."""
+    result = EvalResult.load(path)
+    if name:
+        result.name = name
+    t = WandbTracker(project, entity=entity, tags=["uploaded"])
+    t.start(result)
+    t.finish(result)
+    return t.url
